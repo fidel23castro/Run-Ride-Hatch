@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Run Ride Hatch v1.0 – 2026-12-13 – neue App aus Pedal Pals v0.40: Laufen, Gehen & Radeln, neuer Name, eigene Adresse -->
+<!-- Run Ride Hatch v1.1 – 2026-12-13 – Pace statt km/h beim Laufen · v1.0: neue App aus Pedal Pals v0.40: Laufen, Gehen & Radeln, neuer Name, eigene Adresse -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -730,7 +730,7 @@ function gpsUi(){
  if(!G)return;if(!G.nat&&G.sp&&Date.now()-G.t0>=(G.sp.length+1)*60000)G.sp.push(G.km);const h=$('kms');if(h)h.textContent=`${S.rm==='fuss'?'Tour zu Fuß':'Fahrt'} läuft · ${fk(G.km)} km`;
  const el=$('gpsl');if(!el)return;
  const s=Math.max(1,Math.floor((Date.now()-G.t0)/1000)),v=G.km/(s/3600);
- el.innerHTML=`<div class="live">${G.km.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})}<small>km</small></div><div class="row" style="justify-content:center;gap:18px"><span><b>${dur(s)}</b> <span class="mute">Zeit</span></span><span><b>${v.toLocaleString('de-DE',{maximumFractionDigits:1})}</b> <span class="mute">km/h Ø</span></span><span><b>${(G.vmax||0).toLocaleString('de-DE',{maximumFractionDigits:1})}</b> <span class="mute">km/h max</span></span><span><b>${G.acc??'–'} m</b> <span class="mute">Genauigkeit</span></span></div>${G.err?`<p class="note">${G.err}</p>`:''}`;
+ el.innerHTML=`<div class="live">${G.km.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})}<small>km</small></div><div class="row" style="justify-content:center;gap:18px"><span><b>${dur(s)}</b> <span class="mute">Zeit</span></span>${S.rm==='fuss'?`<span><b>${G.km>0.05?pace(s/60/G.km).replace(' min/km',''):'–'}</b> <span class="mute">min/km</span></span>`:`<span><b>${v.toLocaleString('de-DE',{maximumFractionDigits:1})}</b> <span class="mute">km/h Ø</span></span><span><b>${(G.vmax||0).toLocaleString('de-DE',{maximumFractionDigits:1})}</b> <span class="mute">km/h max</span></span>`}<span><b>${G.acc??'–'} m</b> <span class="mute">Genauigkeit</span></span></div>${G.err?`<p class="note">${G.err}</p>`:''}`;
 }
 function vRide(){
  const live=G?`<div id="gpsl"></div><div class="row" style="justify-content:center"><button data-a="gpsend">${S.rm==='fuss'?'Tour':'Fahrt'} beenden &amp; gutschreiben</button><button class="ghost" data-a="gpscancel">${ui.cancelArm?'Wirklich verwerfen?':'Verwerfen'}</button></div><p class="note">${NAT?'Läuft auch bei ausgeschaltetem Bildschirm. Den Stand siehst du in der Benachrichtigung.':'Bildschirm bleibt an. Lass die App offen – gesperrter Bildschirm oder App-Wechsel stoppt das GPS (vor allem am iPhone).'}</p>`
@@ -747,7 +747,7 @@ function vOpt(){
  return `<section class="sec"><h2>${gi('zahnrad')}Optionen</h2>
  <details class="card" data-k="diff"${ui.op&&ui.op.diff?' open':''}><summary><b>Schwierigkeit</b> <span class="mute">· ${fk(CFG().min)}–${fk(CFG().max)} km</span></summary>${cfgForm()}<button data-a="cfgsave">Speichern</button><p class="note">Gilt für neue Eier, Training und Arenen. Eier im Nest behalten ihren Preis.</p></details>
  <details class="card" data-k="eier"${ui.op&&ui.op.eier?' open':''}><summary><b>Eier finden</b> <span class="mute">· so funktioniert's</span></summary><div class="inf"><span>Ab ${fk(5*F())} km</span><b>Chance auf ein Ei<br><small class="mute" style="font-weight:700">${fk(CFG().min)} km ≈ ${Math.round(eggChance(+CFG().min)*100)} % · ${fk(CFG().max)} km ≈ ${Math.round(eggChance(+CFG().max)*100)} %</small></b></div><div class="inf"><span>Ab ${fk(8*F())} km</span><b>Seltene Eier möglich</b></div><div class="inf"><span>Ab ${fk(15*F())} km</span><b>Legendäre Eier möglich</b></div><div class="inf"><span>Ab ${fk(20*F())} / ${fk(35*F())} km</span><b>+1 / +2 Eier sicher</b></div><div class="inf" style="border:0"><span>Nest</span><b>Platz für 6 Eier</b></div></details></section>
- <section class="sec"><div class="row"><button class="ghost" data-a="help">${window.ICO?`<img class="ico" src="${IC.help}" alt="">`:''}Anleitung ansehen</button><button class="ghost" data-a="privacy">Datenschutz</button><button class="ghost" data-a="reset">${ui.resetArm?'Wirklich alles löschen? Nochmal tippen':'Spielstand zurücksetzen'}</button></div><p class="note">Run Ride Hatch v1.0 · 13.12.2026 · Grafiken: Kenney (CC0), KI-generiert mit Gemini${NAT?' · Android':''}</p></section>`;
+ <section class="sec"><div class="row"><button class="ghost" data-a="help">${window.ICO?`<img class="ico" src="${IC.help}" alt="">`:''}Anleitung ansehen</button><button class="ghost" data-a="privacy">Datenschutz</button><button class="ghost" data-a="reset">${ui.resetArm?'Wirklich alles löschen? Nochmal tippen':'Spielstand zurücksetzen'}</button></div><p class="note">Run Ride Hatch v1.1 · 13.12.2026 · Grafiken: Kenney (CC0), KI-generiert mit Gemini${NAT?' · Android':''}</p></section>`;
 }
 
 /* Lade-Bildschirm und Einführung für neue Spieler */
@@ -846,7 +846,7 @@ document.addEventListener('click',e=>{
 render();
 {const sp=$('splash');if(sp){setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)},Math.max(300,1400-performance.now()))}}
 /* Update-Prüfung: beim Start und beim Zurückkehren in die App */
-const APP_VER='1.0';
+const APP_VER='1.1';
 const vnum=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
 let lastChk=0;
 async function checkUpdate(){
