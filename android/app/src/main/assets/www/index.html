@@ -764,7 +764,7 @@ const INTRO=[
 function cfgForm(){
  const c=CFG(),f=MODE()==='fuss'?FUSS:1,mn=ui.cmin??r1(c.min/f),mx=ui.cmax??r1(c.max/f),d=ui.cd??c.diff;
  return `<div class="cfg"><div class="seg" style="margin:0"><button class="${MODE()==='rad'?'on':''}" data-a="mode" data-v="rad">${ic('bike')}Rad</button><button class="${MODE()==='fuss'?'on':''}" data-a="mode" data-v="fuss"><span class="emo">👟</span>Zu Fuß</button></div><label>Kürzeste Tour<span><input id="cmin" type="number" inputmode="decimal" min="0.5" step="0.5" value="${mn}"> km</span></label><label>Längste Tour<span><input id="cmax" type="number" inputmode="decimal" min="0.5" step="0.5" value="${mx}"> km</span></label>
- <div class="mute" style="font-weight:800;margin-top:4px">Schwierigkeit</div><div class="seg">${Object.entries(DIFF).map(([k,o])=>`<button class="${d===k?'':'ghost'}" data-a="diff" data-v="${k}">${o.n}</button>`).join('')}</div><p class="note" style="margin:0">${DIFF[d].t}</p></div>`;
+ <div class="mute" style="font-weight:800;margin-top:4px">Schwierigkeit</div><div class="seg">${Object.entries(DIFF).map(([k,o])=>`<button class="${d===k?'on':''}" data-a="diff" data-v="${k}">${o.n}</button>`).join('')}</div><p class="note" style="margin:0">${DIFF[d].t}</p></div>`;
 }
 function keepCfgInputs(){const a=$('cmin'),b=$('cmax');if(a)ui.cmin=a.value;if(b)ui.cmax=b.value}
 function saveCfg(){
