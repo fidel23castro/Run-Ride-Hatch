@@ -1,6 +1,6 @@
-// Run Ride Hatch Service Worker – v1.2 – 2026-12-13
+// Run Ride Hatch Service Worker – v1.3 – 2026-12-21
 // Bei jedem Update VERSION hochzählen, dann holen sich alle Geräte die neue Fassung.
-const VERSION = 'runridehatch-v1.2';
+const VERSION = 'runridehatch-v1.3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

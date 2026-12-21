@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Run Ride Hatch v1.2 – 2026-12-13 – Logo, App-Icon und Laufschuh von Gemini · v1.1: Pace statt km/h beim Laufen · v1.0: neue App aus Pedal Pals v0.40: Laufen, Gehen & Radeln, neuer Name, eigene Adresse -->
+<!-- Run Ride Hatch v1.3 – 2026-12-21 – 100 Pals: 20 neue Entwicklungslinien, 15 dritte Stufen, 6 Legendäre, 12 neue Mythische (Wetter, Uhrzeit, Lauf/Rad-Leistung) · v1.2: Logo, App-Icon und Laufschuh von Gemini · v1.1: Pace statt km/h beim Laufen · v1.0: neue App aus Pedal Pals v0.40: Laufen, Gehen & Radeln, neuer Name, eigene Adresse -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -269,10 +269,86 @@ const SP={
  leuchti:{n:'Leuchti',t:'blitz',c:'#ff6b5b',c2:'#ffd23f',f:'spark',b:[42,16,10,13],r:3}
 };
 const STARTERS=['funkel','pfuetz','moos'];
+/* 100 Pals: neue Arten (Bilder folgen, bis dahin eingefärbte Platzhalter) */
+Object.assign(SP,{
+ halmi:{n:'Halmi',t:'pflanze',c:'#86d06f',c2:'#3a8a44',f:'leaf',b:[48, 8, 13, 9],r:1,look:'moos',fx:'hue-rotate(99deg) saturate(1.2)'},
+ pilzling:{n:'Pilzling',t:'pflanze',c:'#86d06f',c2:'#3a8a44',f:'leaf',b:[50, 8, 14, 8],r:1,look:'knospi',fx:'hue-rotate(227deg) saturate(1.1)'},
+ kleefix:{n:'Kleefix',t:'pflanze',c:'#86d06f',c2:'#3a8a44',f:'leaf',b:[48, 11, 15, 8],r:2,look:'knospi',fx:'hue-rotate(314deg) saturate(1.3)'},
+ reetling:{n:'Reetling',t:'pflanze',c:'#86d06f',c2:'#3a8a44',f:'leaf',b:[44, 9, 14, 7],r:1,look:'moos',fx:'hue-rotate(110deg) saturate(1.2)'},
+ quallix:{n:'Quallix',t:'wasser',c:'#5ab8f0',c2:'#2271b8',f:'fin',b:[45, 9, 9, 11],r:1,look:'pfuetz',fx:'hue-rotate(319deg) saturate(1.0)'},
+ krabbel:{n:'Krabbel',t:'wasser',c:'#5ab8f0',c2:'#2271b8',f:'fin',b:[45, 10, 10, 9],r:1,look:'schlicki',fx:'hue-rotate(253deg) saturate(1.2)'},
+ seesternchen:{n:'Seesternchen',t:'wasser',c:'#5ab8f0',c2:'#2271b8',f:'fin',b:[46, 11, 10, 11],r:2,look:'pfuetz',fx:'hue-rotate(254deg) saturate(1.1)'},
+ robbi:{n:'Robbi',t:'wasser',c:'#5ab8f0',c2:'#2271b8',f:'fin',b:[42, 13, 11, 12],r:2,look:'pfuetz',fx:'hue-rotate(247deg) saturate(1.4)'},
+ pusteblum:{n:'Pusteblum',t:'wind',c:'#d8efff',c2:'#7ab6e0',f:'wing',b:[40, 10, 7, 15],r:1,look:'boee',fx:'hue-rotate(59deg) saturate(1.3)'},
+ drachling:{n:'Drachling',t:'wind',c:'#d8efff',c2:'#7ab6e0',f:'wing',b:[41, 11, 7, 14],r:2,look:'moewli',fx:'hue-rotate(201deg) saturate(1.0)'},
+ federwisch:{n:'Federwisch',t:'wind',c:'#d8efff',c2:'#7ab6e0',f:'wing',b:[38, 10, 8, 15],r:1,look:'boee',fx:'hue-rotate(165deg) saturate(1.4)'},
+ spatzi:{n:'Spatzi',t:'wind',c:'#d8efff',c2:'#7ab6e0',f:'wing',b:[37, 12, 9, 17],r:1,look:'moewli',fx:'hue-rotate(266deg) saturate(1.4)'},
+ bernsti:{n:'Bernsti',t:'stein',c:'#bdb6aa',c2:'#7a7266',f:'bump',b:[52, 9, 17, 5],r:2,look:'kiesel',fx:'hue-rotate(272deg) saturate(1.1)'},
+ muschelchen:{n:'Muschelchen',t:'stein',c:'#bdb6aa',c2:'#7a7266',f:'bump',b:[40, 10, 13, 8],r:1,look:'kiesel',fx:'hue-rotate(252deg) saturate(1.2)'},
+ klinkerling:{n:'Klinkerling',t:'stein',c:'#bdb6aa',c2:'#7a7266',f:'bump',b:[40, 12, 15, 7],r:1,look:'kiesel',fx:'hue-rotate(105deg) saturate(1.1)'},
+ sandkorn:{n:'Sandkorn',t:'stein',c:'#bdb6aa',c2:'#7a7266',f:'bump',b:[44, 12, 16, 8],r:1,look:'kiesel',fx:'hue-rotate(307deg) saturate(1.3)'},
+ glimmi:{n:'Glimmi',t:'blitz',c:'#ffd23f',c2:'#f08a00',f:'spark',b:[42, 14, 6, 15],r:1,look:'funkel',fx:'hue-rotate(182deg) saturate(1.1)'},
+ windradl:{n:'Windradl',t:'blitz',c:'#ffd23f',c2:'#f08a00',f:'spark',b:[44, 12, 9, 12],r:2,look:'zappi',fx:'hue-rotate(274deg) saturate(1.3)'},
+ dynamo:{n:'Dynamo',t:'blitz',c:'#ffd23f',c2:'#f08a00',f:'spark',b:[38, 13, 7, 12],r:1,look:'funkel',fx:'hue-rotate(121deg) saturate(1.0)'},
+ hoppel:{n:'Hoppel',t:'normal',c:'#e8c9a0',c2:'#9a6b3e',f:'ear',b:[43, 9, 12, 13],r:1,look:'funkel',fx:'hue-rotate(50deg) saturate(1.3)'},
+ halligschildi:{n:'Halligschildi',t:'stein',c:'#bdb6aa',c2:'#7a7266',f:'bump',b:[53, 12, 19, 9],r:3,look:'kiesel',fx:'hue-rotate(78deg) saturate(1.1)'},
+ sturmflut:{n:'Sturmflut',t:'wasser',c:'#5ab8f0',c2:'#2271b8',f:'fin',b:[59, 14, 14, 11],r:3,look:'pfuetz',fx:'hue-rotate(182deg) saturate(1.3)'},
+ nordlicht:{n:'Nordlicht',t:'blitz',c:'#ffd23f',c2:'#f08a00',f:'spark',b:[50, 14, 11, 16],r:3,look:'zappi',fx:'hue-rotate(77deg) saturate(1.0)'},
+ kranichkaiser:{n:'Kranichkaiser',t:'wind',c:'#d8efff',c2:'#7ab6e0',f:'wing',b:[49, 16, 11, 22],r:3,look:'moewli',fx:'hue-rotate(111deg) saturate(1.0)'},
+ eichenwaechter:{n:'Eichenwächter',t:'pflanze',c:'#86d06f',c2:'#3a8a44',f:'leaf',b:[57, 13, 14, 9],r:3,look:'moos',fx:'hue-rotate(274deg) saturate(1.1)'},
+ marathonix:{n:'Marathonix',t:'normal',c:'#e8c9a0',c2:'#9a6b3e',f:'ear',b:[58, 16, 11, 16],r:3,look:'funkel',fx:'hue-rotate(232deg) saturate(1.0)'},
+ glutkiesel:{n:'Glutkiesel',t:'stein',c:'#bdb6aa',c2:'#7a7266',f:'bump',b:[57, 13, 16, 6],r:4,look:'kiesel',fx:'hue-rotate(135deg) saturate(1.2)'},
+ daemmerfalter:{n:'Dämmerfalter',t:'wind',c:'#d8efff',c2:'#7ab6e0',f:'wing',b:[46, 14, 12, 19],r:4,look:'boee',fx:'hue-rotate(209deg) saturate(1.3)'},
+ sternschnuppi:{n:'Sternschnuppi',t:'blitz',c:'#ffd23f',c2:'#f08a00',f:'spark',b:[46, 14, 11, 17],r:4,look:'zappi',fx:'hue-rotate(177deg) saturate(1.1)'},
+ mondhase:{n:'Mondhase',t:'normal',c:'#e8c9a0',c2:'#9a6b3e',f:'ear',b:[57, 14, 13, 14],r:4,look:'funkel',fx:'hue-rotate(156deg) saturate(1.0)'},
+ schneefloeckli:{n:'Schneeflöckli',t:'wind',c:'#d8efff',c2:'#7ab6e0',f:'wing',b:[45, 16, 12, 22],r:4,look:'boee',fx:'hue-rotate(82deg) saturate(1.3)'},
+ nieselchen:{n:'Nieselchen',t:'wasser',c:'#5ab8f0',c2:'#2271b8',f:'fin',b:[52, 15, 15, 14],r:4,look:'pfuetz',fx:'hue-rotate(268deg) saturate(1.4)'},
+ brisenblatt:{n:'Brisenblatt',t:'pflanze',c:'#86d06f',c2:'#3a8a44',f:'leaf',b:[65, 11, 15, 10],r:4,look:'knospi',fx:'hue-rotate(47deg) saturate(1.4)'},
+ sprintfuchs:{n:'Sprintfuchs',t:'normal',c:'#e8c9a0',c2:'#9a6b3e',f:'ear',b:[54, 17, 15, 15],r:4,look:'funkel',fx:'hue-rotate(300deg) saturate(1.2)'},
+ ausdauerhirsch:{n:'Ausdauerhirsch',t:'stein',c:'#bdb6aa',c2:'#7a7266',f:'bump',b:[55, 11, 18, 8],r:4,look:'deichbaer',fx:'hue-rotate(61deg) saturate(1.2)'},
+ speichenadler:{n:'Speichenadler',t:'wind',c:'#d8efff',c2:'#7ab6e0',f:'wing',b:[49, 14, 11, 21],r:4,look:'moewli',fx:'hue-rotate(53deg) saturate(1.3)'},
+ sonntagsschnecke:{n:'Sonntagsschnecke',t:'pflanze',c:'#86d06f',c2:'#3a8a44',f:'leaf',b:[59, 12, 17, 9],r:4,look:'moos',fx:'hue-rotate(305deg) saturate(1.1)'},
+ lichterling:{n:'Lichterling',t:'blitz',c:'#ffd23f',c2:'#f08a00',f:'spark',b:[46, 18, 11, 17],r:4,look:'leuchti',fx:'hue-rotate(141deg) saturate(1.4)'}});
+
 /* Entwicklungen: [neue Art, ab Level, Name] – entwickelte Formen sind ca. 30 % stärker */
 const EVO={funkel:['funkoltra',12,'Funkoltra'],pfuetz:['prielwal',12,'Prielwal'],moos:['moosmammut',12,'Moosmammut'],
  schlicki:['schlickoloss',12,'Schlickoloss'],knospi:['bluetana',12,'Blütana'],boee:['orkanino',12,'Orkanino'],kiesel:['findling',12,'Findling'],
- zappi:['zappelzorn',16,'Zappelzorn'],moewli:['moewenkapitaen',16,'Möwenkapitän']};
+ zappi:['zappelzorn',16,'Zappelzorn'],moewli:['moewenkapitaen',16,'Möwenkapitän'],
+ halmi:['halmhueter',12,'Halmhüter'],
+ pilzling:['pilzfuerst',12,'Pilzfürst'],
+ kleefix:['gluecksklee',16,'Glücksklee'],
+ reetling:['reetriese',12,'Reetriese'],
+ quallix:['quallonaut',12,'Quallonaut'],
+ krabbel:['krabbenkoenig',12,'Krabbenkönig'],
+ seesternchen:['sternflut',16,'Sternflut'],
+ robbi:['robbenbaron',16,'Robbenbaron'],
+ pusteblum:['pustekoenig',12,'Pustekönig'],
+ drachling:['drachensegler',16,'Drachensegler'],
+ federwisch:['federsturm',12,'Federsturm'],
+ spatzi:['spatzenboss',12,'Spatzenboss'],
+ bernsti:['bernsteinwaechter',16,'Bernsteinwächter'],
+ muschelchen:['muschelpanzer',12,'Muschelpanzer'],
+ klinkerling:['klinkerturm',12,'Klinkerturm'],
+ sandkorn:['duenenriese',12,'Dünenriese'],
+ glimmi:['leuchtkaefer',12,'Leuchtkäfer'],
+ windradl:['turbinator',16,'Turbinator'],
+ dynamo:['dynamotor',12,'Dynamotor'],
+ hoppel:['sprinthase',12,'Sprinthase'],
+ funkoltra:['funkenkaiser',26,'Funkenkaiser'],
+ prielwal:['gezeitenwal',26,'Gezeitenwal'],
+ moosmammut:['urwaldmammut',26,'Urwaldmammut'],
+ schlickoloss:['schlickzar',26,'Schlickzar'],
+ bluetana:['bluetenkoenigin',26,'Blütenkönigin'],
+ orkanino:['orkanbaron',26,'Orkanbaron'],
+ findling:['felsgigant',26,'Felsgigant'],
+ zappelzorn:['zornblitz',30,'Zornblitz'],
+ moewenkapitaen:['moewenadmiral',30,'Möwenadmiral'],
+ krabbenkoenig:['krabbenkaiser',26,'Krabbenkaiser'],
+ pilzfuerst:['myzelius',26,'Myzelius'],
+ drachensegler:['sturmdrache',30,'Sturmdrache'],
+ leuchtkaefer:['laternix',26,'Laternix'],
+ sprinthase:['marathonhase',26,'Marathonhase'],
+ duenenriese:['wanderduene',26,'Wanderdüne']};
 for(const [f,[t,lv,n]] of Object.entries(EVO))SP[t]={...SP[f],n,b:SP[f].b.map(x=>Math.round(x*1.3)),base:f};
 const evolveTo=(sp,lv)=>{while(EVO[sp]&&lv>=EVO[sp][1])sp=EVO[sp][0];return sp};
 /* Persönliche Einstellungen: übliche Tourlänge + Schwierigkeit */
@@ -288,6 +364,79 @@ const arLv=l=>Math.max(2,Math.round(l*D().lv));
 const eggChance=km=>km>=5*F()?Math.min(.9,km/(14*F())):0;
 const relKm=m=>rk(EGGNEED[Math.max(1,SP[m.sp].r||0)]*F()/2);   // Freilassen: halber Ei-Preis zurück
 const DESC={
+ halmi:"Ein Grasbüschel mit Beinchen. Versteckt sich am Wegrand und zählt die Radfahrer.",
+ pilzling:"Wächst über Nacht neben Laufstrecken und will unbedingt mitjoggen.",
+ kleefix:"Ein Kleeblatt mit vier Blättern. Wer es findet, hat angeblich Rückenwind.",
+ reetling:"Wohnt im Schilf am Deich und raschelt, wenn jemand vorbeiläuft.",
+ quallix:"Eine durchsichtige Qualle, die bei Flut ans Ufer schwebt. Brennt nie.",
+ krabbel:"Läuft lieber seitwärts als geradeaus – und ist trotzdem schnell.",
+ seesternchen:"Liegt bei Ebbe im Watt und winkt mit allen fünf Armen.",
+ robbi:"Ein Seehundbaby, das sich gern auf Sandbänken sonnt.",
+ pusteblum:"Ein Löwenzahnschirmchen. Ein Pusten, und es fliegt davon.",
+ drachling:"Ein Herbstdrachen mit Schleifenschwanz. Steigt nur bei gutem Wind.",
+ federwisch:"Eine Feder, die immer genau dorthin weht, wo man nicht hinsieht.",
+ spatzi:"Ein frecher Spatz, der jedes Brötchen am Rastplatz findet.",
+ bernsti:"Ein Stück Bernstein vom Strand. Innen schläft ein winziges Insekt.",
+ muschelchen:"Klappt bei Gefahr einfach zu. Innen ist es ganz weich.",
+ klinkerling:"Ein roter Backstein aus einem alten Bauernhaus. Sehr standhaft.",
+ sandkorn:"Ein Häufchen Sand, das am Strand immer größer wird.",
+ glimmi:"Ein Glühwürmchen, das abends die Laufstrecke beleuchtet.",
+ windradl:"Ein kleines Windrad, das Strom macht, sobald es pustet.",
+ dynamo:"Sitzt am Fahrradreifen und macht Licht, solange man tritt.",
+ hoppel:"Ein Feldhase, der jeden zum Wettrennen herausfordert.",
+ halligschildi:"Eine Schildkröte, auf deren Panzer eine kleine Hallig mit Warft liegt.",
+ sturmflut:"Ein Wellendrache, der nur bei Springflut erscheint.",
+ nordlicht:"Ein Fuchs aus Polarlicht, der im Winter am Himmel tanzt.",
+ kranichkaiser:"Führt die Kraniche jeden Herbst über die Küste.",
+ eichenwaechter:"Ein uralter Eichengeist, der die Wege im Wald beschützt.",
+ marathonix:"Ein Hirsch, der seit hundert Jahren jeden Morgen läuft.",
+ halmhueter:"Bewacht ganze Wiesen. Wo er läuft, wächst das Gras doppelt so schnell.",
+ pilzfuerst:"Trägt einen prächtigen Hut und hält Hof im Moor.",
+ gluecksklee:"Bringt jedem Glück, der mit ihm trainiert.",
+ reetriese:"So groß wie ein Reetdach und genauso dicht.",
+ quallonaut:"Schwebt mit einer Luftblase als Helm durchs Wasser.",
+ krabbenkoenig:"Regiert das Watt mit zwei riesigen Scheren.",
+ sternflut:"Leuchtet bei Flut wie ein Stern im Meer.",
+ robbenbaron:"Ein stattlicher Seehund mit prächtigem Schnurrbart.",
+ pustekoenig:"Eine ganze Wolke aus Schirmchen, die zusammenhält.",
+ drachensegler:"Segelt stundenlang über dem Deich, ohne zu landen.",
+ federsturm:"Wirbelt so viele Federn auf, dass man nichts mehr sieht.",
+ spatzenboss:"Chef aller Spatzen am Rastplatz. Sehr laut, sehr nett.",
+ bernsteinwaechter:"Ein Wächter aus Bernstein, der in der Sonne glüht.",
+ muschelpanzer:"Trägt seine Muschel wie eine Ritterrüstung.",
+ klinkerturm:"Ein ganzer Turm aus Backstein, sehr freundlich.",
+ duenenriese:"Eine wandelnde Düne mit Strandhafer auf dem Kopf.",
+ leuchtkaefer:"Sein Licht reicht für eine ganze Nachtfahrt.",
+ turbinator:"Ein großes Windrad, das blitzt, wenn es sich dreht.",
+ dynamotor:"Erzeugt so viel Strom, dass die Lampe Funken sprüht.",
+ sprinthase:"Läuft schneller als jedes Fahrrad – zumindest kurz.",
+ funkenkaiser:"Der Herrscher aller Funken. Sein Schopf leuchtet wie ein Feuerwerk.",
+ gezeitenwal:"Bewegt mit jedem Atemzug Ebbe und Flut.",
+ urwaldmammut:"Auf seinem Rücken wächst ein ganzer kleiner Wald.",
+ schlickzar:"Herrscher des Watts mit Panzer aus getrocknetem Schlick.",
+ bluetenkoenigin:"Wo sie entlangläuft, blüht der Wegrand auf.",
+ orkanbaron:"Ein Wirbelsturm mit vornehmen Manieren.",
+ felsgigant:"So alt wie die Eiszeit und genauso gelassen.",
+ zornblitz:"Wenn er wütend wird, flackern alle Straßenlampen.",
+ moewenadmiral:"Befehligt alle Möwen der Küste vom Leuchtturm aus.",
+ krabbenkaiser:"Seine Scheren können Muscheln wie Nüsse knacken.",
+ myzelius:"Ein uralter Pilz, dessen Wurzeln den ganzen Wald verbinden.",
+ sturmdrache:"Reitet auf Sturmböen und zieht Wolken hinter sich her.",
+ laternix:"Leuchtet heller als jede Fahrradlampe.",
+ marathonhase:"Läuft 42 Kilometer und hat danach noch Lust auf mehr.",
+ wanderduene:"Wandert jedes Jahr ein Stück weiter – sehr gemütlich.",
+ glutkiesel:"Ein Kiesel, der so heiß ist, dass er leise zischt.",
+ daemmerfalter:"Ein Falter mit Flügeln in den Farben des Sonnenuntergangs.",
+ sternschnuppi:"Fällt als Sternschnuppe vom Himmel und erfüllt kleine Wünsche.",
+ mondhase:"Ein Hase, der nur bei Vollmond auf den Feldern tanzt.",
+ schneefloeckli:"Jedes Schneeflöckli sieht ein bisschen anders aus.",
+ nieselchen:"Ein winziger Tropfen, der nie aufhört zu tröpfeln.",
+ brisenblatt:"Ein Blatt, das sich vom Wind tragen lässt, wohin es will.",
+ sprintfuchs:"Ein Fuchs, der nur zu schnellen Läuferinnen und Läufern kommt.",
+ ausdauerhirsch:"Bleibt ruhig, egal wie weit der Weg ist.",
+ speichenadler:"Seine Flügel drehen sich wie Speichen im Wind.",
+ sonntagsschnecke:"Hat es nie eilig – außer sonntags.",
+ lichterling:"Ein kleines Licht, das im Advent jeden Weg erhellt.",
  funkel:'Ein flinker Hamster, dessen Haarschopf bei jeder Bewegung Funken sprüht. Er liebt schnelle Abfahrten.',
  funkoltra:'Sein Flammenschopf lädt sich beim Rennen auf. Um ihn kreisen Funkenringe, wenn er sich freut.',
  pfuetz:'Ein lebendiger Wassertropfen, der in jeder Pfütze am Wegrand baden will.',
@@ -345,7 +494,19 @@ const MYTH={
  regen:{w:'Im Regen',sp:'regentropf',n:'Bei Regen'},
  gewitter:{w:'Mitten im Gewitter',sp:'gewitterbaer',n:'Bei Gewitter'},
  frost:{w:'Im Frost',sp:'frostkiesel',n:'Bei Schnee oder Frost'},
- sturm:{w:'Im Sturm',sp:'sturmmoewe',n:'Bei Sturm (ab 40 km/h Wind)'}};
+ sturm:{w:'Im Sturm',sp:'sturmmoewe',n:'Bei Sturm (ab 40 km/h Wind)'},
+ hitze:{w:'In der Sommerhitze',sp:'glutkiesel',n:'Ab 25 °C'},
+ abend:{w:'In der Abenddämmerung',sp:'daemmerfalter',n:'Abends (18–21 Uhr)'},
+ sterne:{w:'Unter klarem Sternenhimmel',sp:'sternschnuppi',n:'Klare Nacht'},
+ vollmond:{w:'Bei Vollmond',sp:'mondhase',n:'Vollmondnacht'},
+ schnee:{w:'Im Schneegestöber',sp:'schneefloeckli',n:'Bei Schneefall'},
+ niesel:{w:'Im Nieselregen',sp:'nieselchen',n:'Bei Nieselregen'},
+ brise:{w:'Bei frischer Brise',sp:'brisenblatt',n:'Bei Wind (25–39 km/h)'},
+ lauf10:{w:'Nach 10 km zu Fuß',sp:'sprintfuchs',n:'Lauf ab 10 km'},
+ lauf21:{w:'Nach einem Halbmarathon',sp:'ausdauerhirsch',n:'Lauf ab 21 km'},
+ rad50:{w:'Nach 50 km auf dem Rad',sp:'speichenadler',n:'Radtour ab 50 km'},
+ sonntag:{w:'An einem Sonntag',sp:'sonntagsschnecke',n:'Sonntags'},
+ advent:{w:'In der Adventszeit',sp:'lichterling',n:'1.–26. Dezember'}};
 Object.assign(SP,{
  mondmoos:{n:'Mondmoos',t:'pflanze',c:'#6b7bd6',c2:'#2d3a8a',f:'leaf',b:[52,15,15,12],r:4,look:'moos',fx:'hue-rotate(200deg) saturate(1.2) brightness(.85)'},
  morgentau:{n:'Morgentau',t:'wasser',c:'#ff9ec4',c2:'#c0457a',f:'fin',b:[50,16,13,14],r:4,look:'pfuetz',fx:'hue-rotate(110deg) saturate(1.3)'},
@@ -364,7 +525,7 @@ const ATT={
  wind1:{n:'Windstoß',t:'wind',p:40},wind2:{n:'Orkanböe',t:'wind',p:70,acc:.9},
  stein1:{n:'Kieselwurf',t:'stein',p:40},stein2:{n:'Deichbruch',t:'stein',p:70,acc:.9}
 };
-const COV={blitz:'pflanze1',wasser:'wind1',pflanze:'stein1',wind:'wasser1',stein:'wind1'};
+const COV={blitz:'pflanze1',wasser:'wind1',pflanze:'stein1',wind:'wasser1',stein:'wind1',normal:'wind1'};
 const learnset=id=>{const t=SP[id].t;return[{a:'tackle',lv:1,c:0},{a:t+'1',lv:1,c:0},{a:'rest',lv:3,c:1},{a:'turbo',lv:4,c:2},{a:t+'2',lv:6,c:2},{a:COV[t],lv:8,c:2},{a:'chain',lv:10,c:3}]};
 
 const AR=[
@@ -506,18 +667,22 @@ function addRide(km,g,pos,sec,vmax,splits,m){
  const found=S.started?rollEggs(km):[];if(found.length)S.rides[0].e=found.length;
  if(found.length){modal(`<h2>${gi('geschenk')}Ei gefunden!</h2><div class="row" style="justify-content:center">${found.map(e=>egg(e,90,'pop')).join('')}</div><p>${foot?`Auf deinen ${fk(real)} km zu Fuß (zählen wie ${fk(km)} km) lag`:`Auf deiner ${fk(km)}-km-Radtour lag`}${found.length>1?'en':''} ${found.length} Ei${found.length>1?'er':''} am Wegrand. Ab ins Nest!</p>`)}
  else toast(foot?`${fk(real)} km zu Fuß · +${fk(km)} km gutgeschrieben`:`+${fk(km)} km gutgeschrieben`);
- if(g&&S.started)mythCheck(km,pos);
+ if(g&&S.started)mythCheck(km,pos,foot,real);
 }
 function whenFree(fn){if($('mod').hidden)fn();else setTimeout(()=>whenFree(fn),400)}
-async function mythCheck(km,pos){
+async function mythCheck(km,pos,foot,real){
  if(km<5*F())return;
- const h=new Date().getHours(),c=[];let wx='';
- if(h>=22||h<5)c.push('nacht');if(h>=5&&h<8)c.push('morgen');
+ const now=new Date(),h=now.getHours(),c=[];let wx='';
+ if(h>=22||h<5)c.push('nacht');if(h>=5&&h<8)c.push('morgen');if(h>=18&&h<21)c.push('abend');
+ if(now.getDay()===0)c.push('sonntag');if(now.getMonth()===11&&now.getDate()<=26)c.push('advent');
+ const moon=((now-Date.UTC(2000,0,6,18,14))/864e5%29.530589+29.530589)%29.530589;if(moon>13.3&&moon<16.3&&(h>=19||h<6))c.push('vollmond');
+ if(foot&&real>=10)c.push('lauf10');if(foot&&real>=21)c.push('lauf21');if(!foot&&real>=50)c.push('rad50');
  if(pos){try{
   const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat.toFixed(2)}&longitude=${pos.lon.toFixed(2)}&current=weather_code,temperature_2m,wind_speed_10m`);
   const j=(await r.json()).current,w=j.weather_code,t=j.temperature_2m,ws=j.wind_speed_10m;
-  if(w===45||w===48)c.push('nebel');if((w>=51&&w<=67)||(w>=80&&w<=82))c.push('regen');if(w>=95)c.push('gewitter');
-  if((w>=71&&w<=77)||w===85||w===86||t<=0)c.push('frost');if(ws>=40)c.push('sturm');
+  if(w===45||w===48)c.push('nebel');if(w>=51&&w<=57)c.push('niesel');if((w>=58&&w<=67)||(w>=80&&w<=82))c.push('regen');if(w>=95)c.push('gewitter');
+  if((w>=71&&w<=77)||w===85||w===86)c.push('schnee');if(t<=0)c.push('frost');if(t>=25)c.push('hitze');if(ws>=40)c.push('sturm');else if(ws>=25)c.push('brise');
+  if((h>=21||h<5)&&w<=1)c.push('sterne');
   S.lastWx={w,t:Math.round(t),ws:Math.round(ws),at:Date.now()};save();
  }catch(e){}}
  if(!c.length||S.eggs.length>=6)return;
@@ -639,7 +804,8 @@ function vMon(){
  if(ui.sel){const m=findM(ui.sel);if(m)return vDetail(m);ui.sel=null}
  return `<section class="sec"><h2>Deine Monster</h2><p class="lead">Stern = im Kampf-Team (max. 3). Tippe ein Monster zum Trainieren.</p><div class="grid mlist">${S.mons.map(m=>`<div class="card"><span class="tap" data-a="info" data-v="${m.sp}" data-m="${m.id}">${mon(m.sp,72)}</span><div><h3>${SP[m.sp].n}${canEvo(m)?' <span class="evotag">✨ Entwicklung!</span>':''}</h3><div class="row">${chip(SP[m.sp].t)}<span class="mute">Lv ${m.lv}${m.pts?` · ${m.pts} FP frei`:''}</span></div><div class="bar" style="margin:6px 0"><i style="width:${m.xp/xpNeed(m.lv)*100}%"></i></div><button class="ghost" data-a="sel" data-v="${m.id}">Trainieren</button></div><button class="star ${S.team.includes(m.id)?'on':''}" data-a="team" data-v="${m.id}" aria-label="Ins Team">★</button></div>`).join('')}</div></section>${vDex()}`;
 }
-function vDex(){return `<section class="sec"><h2>Sammlung · ${S.seen.length}/${Object.keys(SP).length}</h2><div class="dex">${Object.keys(SP).map(k=>{const s=S.seen.includes(k);return `<div${s?` class="tap" data-a="info" data-v="${k}"`:''}>${mon(k,64,!s)}<br>${s?SP[k].n:'???'}</div>`}).join('')}</div></section>`}
+const DEXORD=()=>{const o=[];Object.keys(SP).filter(k=>!SP[k].base).sort((a,b)=>(SP[a].r===4)-(SP[b].r===4)||(SP[a].r===3)-(SP[b].r===3)).forEach(k=>{let x=k;while(x){o.push(x);x=EVO[x]&&EVO[x][0]}});return o};
+function vDex(){return `<section class="sec"><h2>Sammlung · ${S.seen.length}/${Object.keys(SP).length}</h2><div class="dex">${DEXORD().map(k=>{const s=S.seen.includes(k);return `<div${s?` class="tap" data-a="info" data-v="${k}"`:''}>${mon(k,64,!s)}<br>${s?SP[k].n:'???'}</div>`}).join('')}</div></section>`}
 function vDetail(m){
  const s=SP[m.sp],st=stat(m.sp,m.lv,m.bo),need=xpNeed(m.lv);
  const sr=(lab,v,k)=>`<div class="stat"><span>${lab}</span><div class="bar"><i style="width:${Math.min(100,v/ (k==='hp'?160:60)*100)}%"></i></div><b>${v}</b>${k?`<button data-a="stat" data-v="${k}" ${m.pts<1?'disabled':''} aria-label="${lab} erhöhen">+</button>`:'<span></span>'}</div>`;
@@ -748,7 +914,7 @@ function vOpt(){
  return `<section class="sec"><h2>${gi('zahnrad')}Optionen</h2>
  <details class="card" data-k="diff"${ui.op&&ui.op.diff?' open':''}><summary><b>Schwierigkeit</b> <span class="mute">· ${fk(CFG().min)}–${fk(CFG().max)} km</span></summary>${cfgForm()}<button data-a="cfgsave">Speichern</button><p class="note">Gilt für neue Eier, Training und Arenen. Eier im Nest behalten ihren Preis.</p></details>
  <details class="card" data-k="eier"${ui.op&&ui.op.eier?' open':''}><summary><b>Eier finden</b> <span class="mute">· so funktioniert's</span></summary><div class="inf"><span>Ab ${fk(5*F())} km</span><b>Chance auf ein Ei<br><small class="mute" style="font-weight:700">${fk(CFG().min)} km ≈ ${Math.round(eggChance(+CFG().min)*100)} % · ${fk(CFG().max)} km ≈ ${Math.round(eggChance(+CFG().max)*100)} %</small></b></div><div class="inf"><span>Ab ${fk(8*F())} km</span><b>Seltene Eier möglich</b></div><div class="inf"><span>Ab ${fk(15*F())} km</span><b>Legendäre Eier möglich</b></div><div class="inf"><span>Ab ${fk(20*F())} / ${fk(35*F())} km</span><b>+1 / +2 Eier sicher</b></div><div class="inf" style="border:0"><span>Nest</span><b>Platz für 6 Eier</b></div></details></section>
- <section class="sec"><div class="row"><button class="ghost" data-a="help">${window.ICO?`<img class="ico" src="${IC.help}" alt="">`:''}Anleitung ansehen</button><button class="ghost" data-a="privacy">Datenschutz</button><button class="ghost" data-a="reset">${ui.resetArm?'Wirklich alles löschen? Nochmal tippen':'Spielstand zurücksetzen'}</button></div><p class="note">Run Ride Hatch v1.2 · 13.12.2026 · Grafiken: Kenney (CC0), KI-generiert mit Gemini${NAT?' · Android':''}</p></section>`;
+ <section class="sec"><div class="row"><button class="ghost" data-a="help">${window.ICO?`<img class="ico" src="${IC.help}" alt="">`:''}Anleitung ansehen</button><button class="ghost" data-a="privacy">Datenschutz</button><button class="ghost" data-a="reset">${ui.resetArm?'Wirklich alles löschen? Nochmal tippen':'Spielstand zurücksetzen'}</button></div><p class="note">Run Ride Hatch v1.3 · 21.12.2026 · Grafiken: Kenney (CC0), KI-generiert mit Gemini${NAT?' · Android':''}</p></section>`;
 }
 
 /* Lade-Bildschirm und Einführung für neue Spieler */
@@ -847,7 +1013,7 @@ document.addEventListener('click',e=>{
 render();
 {const sp=$('splash');if(sp){setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)},Math.max(300,1400-performance.now()))}}
 /* Update-Prüfung: beim Start und beim Zurückkehren in die App */
-const APP_VER='1.2';
+const APP_VER='1.3';
 const vnum=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
 let lastChk=0;
 async function checkUpdate(){

@@ -33,7 +33,7 @@ Strecke, Dauer, Pace beim Laufen, Durchschnitts- und Höchstgeschwindigkeit beim
 ⚙️ PASST SICH DIR AN
 Gib beim Start an, ob du meistens läufst oder radelst und wie weit du kommst. Danach richten sich die Preise für Eier und Training. Drei Schwierigkeitsstufen.
 
-27 Pals zum Sammeln. Keine Werbung, kein Konto, dein Spielstand bleibt auf deinem Handy.
+100 Pals zum Sammeln. Keine Werbung, kein Konto, dein Spielstand bleibt auf deinem Handy.
 
 ## Kategorie
 Spiele → Rollenspiele
