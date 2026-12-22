@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Run Ride Hatch v1.6 – 2026-12-22 – Weißer Bildschirm beim Start behoben, Wetter beim Start und laufend, Losfahr-Tipp -->
+<!-- Run Ride Hatch v1.7 – 2026-12-22 – Kurze und lange Strecke für Rad und zu Fuß getrennt einstellbar -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -226,6 +226,8 @@ button.die.held{transform:translateY(-6px);box-shadow:0 0 0 3px var(--acc),0 8px
 </style>
 <style>
 /* v1.5 */
+.cfs{border:2px solid var(--line);border-radius:14px;padding:6px 12px 10px;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}.cfs legend{font:800 17px/1.2 'Baloo 2',sans-serif;padding:0 6px;display:flex;align-items:center;gap:6px}
+.inf.ei{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}.inf.ei b{text-align:right;white-space:nowrap}.inf.ei span{white-space:normal}
 .wx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;width:100%}.card.c#wx{gap:8px;padding:12px}.wx{text-align:left}.wx .wi{font-size:40px;line-height:1}.wx .wt{font:800 28px/1.05 'Baloo 2',sans-serif}
 .wtip{border-radius:14px;padding:7px 12px;font-weight:800;width:100%;color:#1d2433;background:#bfe8c4}.wtip.y{background:#ffe08a}.wtip.r{background:#ffb8ab}.wtip small{display:block;font-weight:700;font-size:14px;line-height:1.35}
 .wh{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;width:100%;text-align:center;font-size:13px;line-height:1.35}.wh b{display:block;font-size:20px;line-height:1.3}
@@ -382,8 +384,13 @@ for(const [f,[t,lv,n]] of Object.entries(EVO))SP[t]={...SP[f],n,b:SP[f].b.map(x=
 const evolveTo=(sp,lv)=>{while(EVO[sp]&&lv>=EVO[sp][1])sp=EVO[sp][0];return sp};
 /* Persönliche Einstellungen: übliche Tourlänge + Schwierigkeit */
 const DIFF={l:{n:'Leicht',lv:.75,ai:.4,q:5,t:'Schwächere Gegner, Wimpel kommen schneller.'},n:{n:'Normal',lv:1,ai:.7,q:3,t:'Ausgewogen – so ist das Spiel gedacht.'},s:{n:'Schwer',lv:1.2,ai:.85,q:2.5,t:'Starke, kluge Gegner – für Ehrgeizige.'}};
-const CFG=()=>S.cfg||{min:8,max:25,diff:'n'};
-const F=()=>Math.min(4,Math.max(.25,((+CFG().min)+(+CFG().max))/2/16.5));   // 1 = Touren von ca. 8–25 km
+// min/max = Radtour, fmin/fmax = Tour zu Fuß (echte km). Ältere Spielstände: zu Fuß war fest ein Drittel davon.
+const CFG=()=>{const c=S.cfg||{min:8,max:25,diff:'n',fmin:3,fmax:8};return c.fmin>0&&c.fmax>0?c:{...c,fmin:Math.max(.5,r1(c.min/3)),fmax:Math.max(.5,r1(c.max/3))}};
+const F=()=>Math.min(4,Math.max(.25,((+CFG().min)+(+CFG().max))/2/16.5));   // 1 = Radtouren von ca. 8–25 km; Maßstab für alle Preise
+const FF=()=>Math.min(4,Math.max(.03,((+CFG().fmin)+(+CFG().fmax))/2/16.5));   // dasselbe für Touren zu Fuß
+const MF=()=>MODE()==='fuss'?FF():F();         // Maßstab der gewählten Art
+/* So viel Guthaben bringt 1 km zu Fuß: Deine übliche Tour zu Fuß ist so viel wert wie deine übliche Radtour */
+const FUSS=()=>Math.min(20,Math.max(.5,r1(F()/FF())));
 const D=()=>DIFF[CFG().diff]||DIFF.n;
 const rk=x=>Math.max(.5,Math.round(x*2)/2);
 const XPK=()=>Math.round(30/F());              // EP pro km Training
@@ -393,7 +400,7 @@ const POT={p:1.5,r:2,w:3};                     // Sieg: so viel mal mehr EP als 
 const pot=(k,n)=>Math.round(POT[k]*XPK()*FC()/Math.max(1,n));
 const SPC=()=>rk(2*F());                       // km pro gekauftem Fähigkeitspunkt
 const arLv=l=>Math.max(2,Math.round(l*D().lv));
-const eggChance=km=>km>=5*F()?Math.min(.9,km/(14*F())):0;
+const eggChance=(km,f=F())=>km>=5*f?Math.min(.9,km/(14*f)):0;
 const relKm=m=>rk(EGGNEED[Math.max(1,SP[m.sp].r||0)]*F()/2);   // Freilassen: halber Ei-Preis zurück
 const DESC={
  halmi:"Ein Grasbüschel mit Beinchen. Versteckt sich am Wegrand und zählt die Radfahrer.",
@@ -587,7 +594,7 @@ function importCode(c){
  if(!o||!Array.isArray(o.mons)||!Array.isArray(o.eggs))throw 0;
  const n=(x,d=0)=>Number.isFinite(+x)&&+x>=0?+x:d,arr=x=>Array.isArray(x)?x:[],has=k=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(SP,k),z=fresh();
  z.km=n(o.km);z.total=n(o.total);z.badges=Math.min(5,Math.floor(n(o.badges)));z.started=!!o.started;z.intro=1;z.anim=o.anim!==false;if(o.mode==='fuss')z.mode='fuss';
- if(o.cfg&&n(o.cfg.min)>0&&n(o.cfg.max)>=n(o.cfg.min))z.cfg={min:n(o.cfg.min),max:n(o.cfg.max),diff:DIFF[o.cfg.diff]?o.cfg.diff:'n'};
+ if(o.cfg&&n(o.cfg.min)>0&&n(o.cfg.max)>=n(o.cfg.min))z.cfg={min:n(o.cfg.min),max:n(o.cfg.max),diff:DIFF[o.cfg.diff]?o.cfg.diff:'n',...(n(o.cfg.fmin)>0&&n(o.cfg.fmax)>=n(o.cfg.fmin)?{fmin:n(o.cfg.fmin),fmax:n(o.cfg.fmax)}:{})};
  z.mons=o.mons.filter(m=>m&&has(m.sp)).map(m=>{const ls=learnset(m.sp).map(x=>x.a),b=m.bo||{};const kn=arr(m.known).filter(x=>Object.prototype.hasOwnProperty.call(ATT,x));return{id:n(m.id),sp:m.sp,lv:Math.max(1,Math.floor(n(m.lv,1))),xp:n(m.xp),pts:Math.floor(n(m.pts)),bo:{hp:n(b.hp),atk:n(b.atk),def:n(b.def)},known:kn.length?kn:ls.slice(0,2),active:kn.slice(0,4)}});
  const eg=e=>({id:n(e.id),sp:e.sp,need:Math.max(.5,n(e.need,3)),prog:n(e.prog),r:Math.min(4,Math.max(1,Math.floor(n(e.r,1)))),...(e.st?{st:1}:{})});
  z.eggs=o.eggs.filter(e=>e&&has(e.sp)).map(eg);z.bag=arr(o.bag).filter(e=>e&&has(e.sp)).map(eg);
@@ -655,10 +662,10 @@ function pickSp(r){
 }
 function addEgg(sp,r){const e={id:S.nid++,sp,need:rk(EGGNEED[r]*F()),prog:0,r};if(S.eggs.length<6)S.eggs.push(e);else(S.bag=S.bag||[]).push(e);return e}
 function fillNest(){while(S.bag&&S.bag.length&&S.eggs.length<6)S.eggs.push(S.bag.shift())}
-function rollEggs(km){
+function rollEggs(km,f=F()){
  // Balance für typische Touren ab ~8 km: Chance steigt mit der Strecke
- let n=0;if(Math.random()<eggChance(km))n++;if(km>=20*F())n++;if(km>=35*F())n++;
- return Array.from({length:n},()=>{const x=Math.random(),r=km>=15*F()&&x<.12?3:km>=8*F()&&x<.4?2:1;return addEgg(pickSp(r),r)});
+ let n=0;if(Math.random()<eggChance(km,f))n++;if(km>=20*f)n++;if(km>=35*f)n++;
+ return Array.from({length:n},()=>{const x=Math.random(),r=km>=15*f&&x<.12?3:km>=8*f&&x<.4?2:1;return addEgg(pickSp(r),r)});
 }
 function stats(){if(!S.st){S.st={n:S.rides.length,km:S.total||0,t:0,kmT:0,vmax:0,max:S.rides.reduce((m,r)=>Math.max(m,r.km),0)}}return S.st}
 const kmh=v=>v.toLocaleString('de-DE',{maximumFractionDigits:1})+' km/h';
@@ -673,7 +680,7 @@ function rideInfo(i){
  const inf=(a,b)=>`<div class="inf"><span>${a}</span><b>${b}</b></div>`,hm=t=>{const d=new Date(t);return `${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
  let h=`<h2>${r.f?'<img class="emo" src="'+SHOE+'" alt="">Tour zu Fuß':gi('rad')+'Radtour'} vom ${r.d.split(' ')[0]}</h2><div style="text-align:left">`;
  h+=inf('Zeit',r.t0&&r.t?`${hm(r.t0)} – ${hm(r.t0+(r.tt||r.t)*1000)} Uhr`:r.d.split(' ')[1]+' Uhr (Ende)');
- h+=inf('Strecke',fk(r.km)+' km')+(r.f?inf('Gutgeschrieben',`${fk(r.gk)} km (×${FUSS})`):'');
+ h+=inf('Strecke',fk(r.km)+' km')+(r.f?inf('Gutgeschrieben',`${fk(r.gk)} km (×${fk(r1(r.gk/r.km))})`):'');
  if(r.t){h+=inf(r.tt?'In Bewegung':'Dauer',dur(r.t))+(r.tt?inf('Pausen',dur(r.tt-r.t)):'')+inf('Durchschnitt',kmh(r.km/(r.t/3600)))+inf('Min. pro km',(()=>{const m=r.t/60/r.km;return `${Math.floor(m)}:${String(Math.round(m%1*60)).padStart(2,'0')} min`})())}
  if(r.v)h+=inf('Höchstgeschwindigkeit',kmh(r.v));
  h+=inf('Aufzeichnung',r.g?'GPS':'—')+inf('Eier gefunden',r.e||0);
@@ -725,7 +732,6 @@ function checkAch(){
 }
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){ui.op=ui.op||{};ui.op[k]=e.target.open}},true);
 const SHOE="data:image/webp;base64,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";
-const FUSS=3;   // 1 km zu Fuß zählt wie 3 km auf dem Rad
 const MODE=()=>S.mode==='fuss'?'fuss':'rad';
 /* Auto/Bahn: Minuten über 48 km/h zählen nicht (über 63 km/h im Schnitt = GPS-Lücke, wird nicht bestraft) */
 function fairKm(km,sp,sec){
@@ -740,16 +746,16 @@ function addRide(km,g,pos,sec,vmax,splits,m,tot){
  let foot=m==='fuss';
  const flott=(splits||[]).filter((x,i,a)=>{const d=x-(i?a[i-1]:0);return i<a.length-1&&d>.42&&d<=1.05}).length;   // ganze Minuten über 25 km/h
  if(foot&&((sec>=120&&km/(sec/3600)>18)||flott>=2)){foot=false;hin.push('Zu schnell für zu Fuß – als Radtour gewertet.')}
- const real=km;km=foot?r1(real*FUSS):real;
+ const real=km;km=foot?r1(real*FUSS()):real;
  S.km=r1(S.km+km);S.total=r1(S.total+km);
  const d=new Date();S.rides.unshift({d:`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`,km:real,...(foot?{f:1,gk:km}:{}),g:g?1:0,...(sec>=60?{t:sec}:{}),...(tot-sec>=30?{tt:tot}:{}),...(vmax>0?{v:r1(vmax)}:{}),...(splits&&splits.length?{s:splits.map(x=>Math.round(x*100)/100)}:{}),...(tot>=60?{t0:Date.now()-tot*1000}:{})});
  const st=stats();st.n++;st.km=r1(st.km+km);if(foot){if(st.kmFT==null)st.kmFT=st.kmF||0;st.nF=(st.nF||0)+1;st.kmF=r1((st.kmF||0)+real);if(real>(st.maxF||0))st.maxF=real;if(sec>=60){st.tF=(st.tF||0)+sec;st.kmFT=r1((st.kmFT||0)+real)}}else{if(sec>=60){st.t+=sec;st.kmT=r1(st.kmT+real)}if(vmax>st.vmax)st.vmax=r1(vmax);if(real>st.max)st.max=real}
  S.rides=S.rides.slice(0,50);
  const te=Math.round(km*TXP()),tm=team(),ups=[];
  if(te>0)tm.forEach(x=>{const u=addXp(x,te);if(u)ups.push(`${SP[x.sp].n} ist jetzt Lv ${x.lv}${canEvo(x)?' und kann sich entwickeln':''}!`)});
- const found=S.started?rollEggs(km):[];if(found.length)S.rides[0].e=found.length;
+ const found=S.started?rollEggs(real,foot?FF():F()):[];if(found.length)S.rides[0].e=found.length;
  const inf=(a,b)=>`<div class="inf"><span>${a}</span><b>${b}</b></div>`;
- modal(`<h2>${found.length?gi('geschenk')+'Ei gefunden!':'Tour geschafft!'}</h2>${found.length?`<div class="row" style="justify-content:center">${found.map(e=>egg(e,84,'pop')).join('')}</div>`:tm.length?`<div class="row" style="justify-content:center">${tm.map(x=>mon(x.sp,72,false,'pop')).join('')}</div>`:''}<div style="width:100%">${inf(foot?`${fk(real)} km zu Fuß ×${FUSS}`:'Mit dem Rad',`+${fk(km)} km`)}${tm.length&&te>0?inf('Dein Team lief mit',`je +${te} EP`):''}${found.length?inf('Eier am Wegrand',found.length):''}</div>${ups.map(x=>`<p style="margin:0"><b>${x}</b></p>`).join('')}${found.length&&S.bag&&S.bag.length?`<p class="note" style="margin:0">Dein Nest ist voll. ${S.bag.length===1?'1 Ei wartet':S.bag.length+' Eier warten'} im Rucksack.</p>`:''}${hin.map(x=>`<p class="note" style="margin:0">${x}</p>`).join('')}`);
+ modal(`<h2>${found.length?gi('geschenk')+'Ei gefunden!':'Tour geschafft!'}</h2>${found.length?`<div class="row" style="justify-content:center">${found.map(e=>egg(e,84,'pop')).join('')}</div>`:tm.length?`<div class="row" style="justify-content:center">${tm.map(x=>mon(x.sp,72,false,'pop')).join('')}</div>`:''}<div style="width:100%">${inf(foot?`${fk(real)} km zu Fuß ×${fk(FUSS())}`:'Mit dem Rad',`+${fk(km)} km`)}${tm.length&&te>0?inf('Dein Team lief mit',`je +${te} EP`):''}${found.length?inf('Eier am Wegrand',found.length):''}</div>${ups.map(x=>`<p style="margin:0"><b>${x}</b></p>`).join('')}${found.length&&S.bag&&S.bag.length?`<p class="note" style="margin:0">Dein Nest ist voll. ${S.bag.length===1?'1 Ei wartet':S.bag.length+' Eier warten'} im Rucksack.</p>`:''}${hin.map(x=>`<p class="note" style="margin:0">${x}</p>`).join('')}`);
  if(g&&S.started)mythCheck(km,pos,foot,real);
 }
 function whenFree(fn){if($('mod').hidden)fn();else setTimeout(()=>whenFree(fn),400)}
@@ -835,12 +841,12 @@ function wxHtml(){
  const c=[...condZeit(),...condWetter(x)].filter(k=>k!=='gewitter'&&k!=='sturm'),neu=c.filter(k=>!owned(MYTH[k].sp));
  return`<div class="wx"><div class="wi">${wxIc(x.w,Date.now())}</div><div><div class="wt">${Math.round(x.t)} °C · ${WXN(x.w)[0]}</div><div class="mute">Wind ${Math.round(x.ws)} km/h · Stand ${uhr(x.at)}${wxBusy?' · lädt …':ui.wxe&&ui.wxe!=='pos'?' · '+ui.wxe:''}</div></div></div>${wxTipp()}
  ${(x.h||[]).length?`<div class="wh">${x.h.map(h=>`<div>${new Date(h.at).getHours()} h<b>${wxIc(h.w,h.at)}</b>${Math.round(h.t)}° <span class="mute">${Math.round(h.p)}%</span></div>`).join('')}</div>`:''}
- ${c.length?`<p class="note" style="margin:0">${neu.length?'Neues mythisches Ei':'Mythisches Ei'} möglich (ab ${fk(5*F())}&nbsp;km): <b>${(neu.length?neu:c).map(k=>MYTH[k].w).join(', ')}</b></p>`:''}`;
+ ${c.length?`<p class="note" style="margin:0">${neu.length?'Neues mythisches Ei':'Mythisches Ei'} möglich (ab ${fk(5*MF())}&nbsp;km): <b>${(neu.length?neu:c).map(k=>MYTH[k].w).join(', ')}</b></p>`:''}`;
 }
 function malWx(){const e=$('wx');if(e)e.innerHTML=wxHtml()}
 async function mythCheck(km,pos,foot,real){
  const vorher=S.rwx||[];delete S.rwx;
- if(km<5*F())return;
+ if(real<5*(foot?FF():F()))return;
  let c=[...condZeit(),...vorher.filter(k=>MYTH[k])];
  if(foot&&real>=10)c.push('lauf10');if(foot&&real>=21)c.push('lauf21');if(!foot&&real>=50)c.push('rad50');
  try{if(pos&&!wxFrisch(3e5))await holWx(pos)}catch(e){}
@@ -977,7 +983,7 @@ async function play(ev){
 /* Ansichten */
 function vNest(){
  if(!S.started)return `<section class="sec"><h2>Wähle deinen Begleiter</h2><p class="lead">Drei Eier, ein Partner. Du brütest es mit deinen Kilometern aus.</p><div class="grid">${STARTERS.map(k=>{const s=SP[k];return `<div class="card c">${egg({sp:k,prog:0,need:1},100)}<h3>${({funkel:'Funken-Ei',pfuetz:'Pfützen-Ei',moos:'Moos-Ei'})[k]}</h3>${chip(s.t)}<p class="mute">${({funkel:'Flink und knisternd. Schnell im Kampf, etwas zerbrechlich.',pfuetz:'Ausgeglichen und robust. Spült Stein-Gegner weg.',moos:'Zäh und geduldig. Viele KP, stark gegen Wasser und Stein.'})[k]}</p><button data-a="starter" data-v="${k}">Dieses Ei nehmen</button></div>`}).join('')}</div></section>`;
- const eggs=S.eggs.length?`<div class="grid">${S.eggs.map(e=>{const ready=e.prog>=e.need,s=SP[e.sp];return `<div class="card c" id="egg${e.id}">${egg(e,104)}<h3>${e.st?'Begleiter-Ei':['','Ei','Seltenes Ei','Legendäres Ei','Mythisches Ei'][e.r]}</h3><div class="row" style="justify-content:center">${chip(s.t)}<span class="mute">${'★'.repeat(e.r||1)}</span></div><div class="bar"><i style="width:${Math.min(100,e.prog/e.need*100)}%"></i></div><div class="mute">${fk(e.prog)} von ${fk(e.need)} km · ${Math.min(5,Math.floor(e.prog/e.need*5+1e-9))} von 5 Rissen</div>${ready?`<button data-a="hatch" data-v="${e.id}">${ic('hatch')}Schlüpfen lassen!</button>`:`<div class="row" style="justify-content:center"><button class="ghost" data-a="inv" data-v="${e.id}|0.5" ${S.km<.5?'disabled':''}>+0,5 km</button><button class="ghost" data-a="inv" data-v="${e.id}|1" ${S.km<1?'disabled':''}>+1 km</button><button data-a="inv" data-v="${e.id}|all" ${S.km<.1?'disabled':''}>Rest</button></div>`}</div>`}).join('')}</div>`:`<div class="empty">Keine Eier im Nest. Mach längere Touren – ab ${fk(5*F())} km liegen manchmal Eier am Wegrand.</div>`;
+ const eggs=S.eggs.length?`<div class="grid">${S.eggs.map(e=>{const ready=e.prog>=e.need,s=SP[e.sp];return `<div class="card c" id="egg${e.id}">${egg(e,104)}<h3>${e.st?'Begleiter-Ei':['','Ei','Seltenes Ei','Legendäres Ei','Mythisches Ei'][e.r]}</h3><div class="row" style="justify-content:center">${chip(s.t)}<span class="mute">${'★'.repeat(e.r||1)}</span></div><div class="bar"><i style="width:${Math.min(100,e.prog/e.need*100)}%"></i></div><div class="mute">${fk(e.prog)} von ${fk(e.need)} km · ${Math.min(5,Math.floor(e.prog/e.need*5+1e-9))} von 5 Rissen</div>${ready?`<button data-a="hatch" data-v="${e.id}">${ic('hatch')}Schlüpfen lassen!</button>`:`<div class="row" style="justify-content:center"><button class="ghost" data-a="inv" data-v="${e.id}|0.5" ${S.km<.5?'disabled':''}>+0,5 km</button><button class="ghost" data-a="inv" data-v="${e.id}|1" ${S.km<1?'disabled':''}>+1 km</button><button data-a="inv" data-v="${e.id}|all" ${S.km<.1?'disabled':''}>Rest</button></div>`}</div>`}).join('')}</div>`:`<div class="empty">Keine Eier im Nest. Mach längere Touren – ab ${fk(5*F())} km mit dem Rad oder ${fk(5*FF())} km zu Fuß liegen manchmal Eier am Wegrand.</div>`;
  return `<section class="sec"><h2>Nest</h2><p class="lead">Steck Kilometer in ein Ei. Mit jedem Stück bekommt die Schale mehr Risse.</p>${eggs}${S.km<.1&&S.eggs.length?`<p class="note" style="margin-top:12px">Kein Guthaben – starte im Tab „Tour“ die nächste Runde.</p>`:''}${S.bag&&S.bag.length?`<div class="empty" style="margin-top:12px">Im Rucksack ${S.bag.length===1?'wartet 1 Ei':`warten ${S.bag.length} Eier`}. Sobald im Nest Platz ist, rücken sie nach.</div>`:''}</section>`;
 }
 function vMon(){
@@ -1092,44 +1098,52 @@ function gpsUi(){
 }
 function vRide(){
  const live=G?`<div id="gpsl"></div><div class="row" style="justify-content:center"><button data-a="gpsend">Tour beenden &amp; gutschreiben</button>${!G.nat||ABR('pauseRide')?`<button class="ghost" data-a="pause">${G.paused?'Weiter':'Pause'}</button>`:''}<button class="ghost" data-a="gpscancel">${ui.cancelArm?'Wirklich verwerfen?':'Verwerfen'}</button></div><p class="note">${NAT?'Läuft auch bei ausgeschaltetem Bildschirm. Den Stand siehst du in der Benachrichtigung.':'Bildschirm bleibt an. Lass die App offen – gesperrter Bildschirm oder App-Wechsel stoppt das GPS (vor allem am iPhone).'}</p>`
- :`<div class="seg"><button class="${MODE()==='rad'?'on':''}" data-a="mode" data-v="rad">${ic('bike')}Rad</button><button class="${MODE()==='fuss'?'on':''}" data-a="mode" data-v="fuss"><img class="emo" src="${SHOE}" alt="">Zu Fuß</button></div><p style="margin:0">${MODE()==='fuss'?`Gehen oder Joggen: Jeder Kilometer zu Fuß zählt wie ${FUSS} km auf dem Rad.`:'Starte die Aufzeichnung vor der Tour. Am Ende werden die km gutgeschrieben.'}</p><button data-a="gps" style="font-size:20px;min-height:56px">${MODE()==='fuss'?'<img class="emo" src="'+SHOE+'" alt="">Lauf':ic('bike')+'Radtour'} mit GPS starten</button>${S.live&&!NAT?`<div class="empty" style="padding:12px">Unterbrochene Tour gefunden: ${fk(S.live.km)} km<div class="row" style="justify-content:center;margin-top:8px"><button data-a="resume">Gutschreiben</button><button class="ghost" data-a="dropl">Verwerfen</button></div></div>`:''}`;
- return `${G?'':`<section class="sec"><h2>${gi('wetter')}Wetter</h2><div class="card c" id="wx">${wxHtml()}</div></section>`}<section class="sec"><h2>${gi('rad')}Tour</h2><div class="card c">${live}</div></section>${G?'':`<section class="sec"><h2>Das bringt 1 km${MODE()==='fuss'?' zu Fuß':''}</h2><div class="card c"><div class="wert"><div><b>+${MODE()==='fuss'?FUSS:1} km</b>Guthaben</div><div><b>+${Math.round(TXP()*(MODE()==='fuss'?FUSS:1))} EP</b>für jeden im Team, gratis</div><div><b>${XPK()*(MODE()==='fuss'?FUSS:1)} EP</b>wenn du das Guthaben ins Training steckst</div></div></div></section>`}`;
+ :`<div class="seg"><button class="${MODE()==='rad'?'on':''}" data-a="mode" data-v="rad">${ic('bike')}Rad</button><button class="${MODE()==='fuss'?'on':''}" data-a="mode" data-v="fuss"><img class="emo" src="${SHOE}" alt="">Zu Fuß</button></div><p style="margin:0">${MODE()==='fuss'?`Gehen oder Joggen: Jeder Kilometer zu Fuß bringt ${fk(FUSS())} km Guthaben.`:'Starte die Aufzeichnung vor der Tour. Am Ende werden die km gutgeschrieben.'}</p><button data-a="gps" style="font-size:20px;min-height:56px">${MODE()==='fuss'?'<img class="emo" src="'+SHOE+'" alt="">Lauf':ic('bike')+'Radtour'} mit GPS starten</button>${S.live&&!NAT?`<div class="empty" style="padding:12px">Unterbrochene Tour gefunden: ${fk(S.live.km)} km<div class="row" style="justify-content:center;margin-top:8px"><button data-a="resume">Gutschreiben</button><button class="ghost" data-a="dropl">Verwerfen</button></div></div>`:''}`;
+ return `${G?'':`<section class="sec"><h2>${gi('wetter')}Wetter</h2><div class="card c" id="wx">${wxHtml()}</div></section>`}<section class="sec"><h2>${gi('rad')}Tour</h2><div class="card c">${live}</div></section>${G?'':`<section class="sec"><h2>Das bringt 1 km${MODE()==='fuss'?' zu Fuß':''}</h2><div class="card c"><div class="wert"><div><b>+${MODE()==='fuss'?fk(FUSS()):1} km</b>Guthaben</div><div><b>+${Math.round(TXP()*(MODE()==='fuss'?FUSS():1))} EP</b>für jeden im Team, gratis</div><div><b>${Math.round(XPK()*(MODE()==='fuss'?FUSS():1))} EP</b>wenn du das Guthaben ins Training steckst</div></div></div></section>`}`;
 }
 function vStat(){
  return `<section class="sec"><h2>${gi('uhr')}Statistik</h2><div class="card">${statTop()}</div></section>
  <section class="sec"><h2>${gi('pokal')}Erfolge · ${ACH.filter(achOk).length}/${ACH.length}</h2><div class="achs">${ACH.map(a=>{const ok=achOk(a);return `<div class="ach${ok?' ok':''}"><b>${ok?'★':'☆'} ${a.n}</b><span class="mute">${a.d}${ok?'':` · ${rew(a)}`}</span></div>`}).join('')}</div></section>
- <section class="sec"><h2>${gi('wetter')}Mythische Eier</h2><div class="card">${Object.values(MYTH).map(m=>`<div class="inf"><span style="white-space:normal">${m.n}</span><b>${S.seen.includes(m.sp)?SP[m.sp].n:'???'}</b></div>`).join('')}<p class="note">Nur bei GPS-Touren ab ${fk(5*F())} km, Chance je passender Bedingung 25 %. Es zählt das Wetter beim Losfahren, unterwegs (bei offener App) und am Ende. Dafür wird der ungefähre Ort (auf ca. 1 km gerundet) an Open-Meteo geschickt.</p></div></section>
+ <section class="sec"><h2>${gi('wetter')}Mythische Eier</h2><div class="card">${Object.values(MYTH).map(m=>`<div class="inf"><span style="white-space:normal">${m.n}</span><b>${S.seen.includes(m.sp)?SP[m.sp].n:'???'}</b></div>`).join('')}<p class="note">Nur bei GPS-Touren ab ${fk(5*F())} km mit dem Rad oder ${fk(5*FF())} km zu Fuß, Chance je passender Bedingung 25 %. Es zählt das Wetter beim Losfahren, unterwegs (bei offener App) und am Ende. Dafür wird der ungefähre Ort (auf ca. 1 km gerundet) an Open-Meteo geschickt.</p></div></section>
  <section class="sec"><h2>Bisherige Touren</h2>${rideList()}</section>`;
 }
 function vOpt(){
  return `<section class="sec"><h2>${gi('zahnrad')}Optionen</h2>
- <details class="card" data-k="diff"${ui.op&&ui.op.diff?' open':''}><summary><b>Schwierigkeit</b> <span class="mute">· ${fk(CFG().min)}–${fk(CFG().max)} km</span></summary>${cfgForm()}<button data-a="cfgsave">Speichern</button><p class="note">Gilt für neue Eier, Training und Arenen. Eier im Nest behalten ihren Preis.</p></details>
- <details class="card" data-k="eier"${ui.op&&ui.op.eier?' open':''}><summary><b>Eier finden</b> <span class="mute">· so funktioniert's</span></summary><div class="inf"><span>Ab ${fk(5*F())} km</span><b>Chance auf ein Ei<br><small class="mute" style="font-weight:700">${fk(CFG().min)} km ≈ ${Math.round(eggChance(+CFG().min)*100)} % · ${fk(CFG().max)} km ≈ ${Math.round(eggChance(+CFG().max)*100)} %</small></b></div><div class="inf"><span>Ab ${fk(8*F())} km</span><b>Seltene Eier möglich</b></div><div class="inf"><span>Ab ${fk(15*F())} km</span><b>Legendäre Eier möglich</b></div><div class="inf"><span>Ab ${fk(20*F())} / ${fk(35*F())} km</span><b>+1 / +2 Eier sicher</b></div><div class="inf" style="border:0"><span>Nest</span><b>Platz für 6 Eier, weitere kommen in den Rucksack</b></div></details></section>
- <section class="sec"><div class="row"><button class="ghost" data-a="help">${window.ICO?`<img class="ico" src="${IC.help}" alt="">`:''}Anleitung ansehen</button><button class="ghost" data-a="backup">Spielstand sichern</button><button class="ghost" data-a="restore">Sicherung einlesen</button><button class="ghost" data-a="privacy">Datenschutz</button><button class="ghost" data-a="reset">${ui.resetArm?'Wirklich alles löschen? Nochmal tippen':'Spielstand zurücksetzen'}</button></div><p class="note">Run Ride Hatch v1.6 · 22.12.2026 · Grafiken: Kenney (CC0), KI-generiert mit Gemini · Schriften: Baloo 2, Nunito (OFL)${NAT?' · Android':''}</p></section>`;
+ <details class="card" data-k="diff"${ui.op&&ui.op.diff?' open':''}><summary><b>Strecken &amp; Schwierigkeit</b> <span class="mute">· Rad ${fk(CFG().min)}–${fk(CFG().max)} km · Fuß ${fk(CFG().fmin)}–${fk(CFG().fmax)} km</span></summary>${cfgForm()}<button data-a="cfgsave">Speichern</button><p class="note">Eine übliche Tour zu Fuß bringt so viel wie eine übliche Radtour: 1 km zu Fuß = ${fk(FUSS())} km Guthaben. Gilt für neue Eier, Training und Arenen. Eier im Nest behalten ihren Preis.</p></details>
+ <details class="card" data-k="eier"${ui.op&&ui.op.eier?' open':''}><summary><b>Eier finden</b> <span class="mute">· so funktioniert's</span></summary>${eiTab()}<div class="inf" style="border:0"><span>Nest</span><b>Platz für 6 Eier, weitere kommen in den Rucksack</b></div></details></section>
+ <section class="sec"><div class="row"><button class="ghost" data-a="help">${window.ICO?`<img class="ico" src="${IC.help}" alt="">`:''}Anleitung ansehen</button><button class="ghost" data-a="backup">Spielstand sichern</button><button class="ghost" data-a="restore">Sicherung einlesen</button><button class="ghost" data-a="privacy">Datenschutz</button><button class="ghost" data-a="reset">${ui.resetArm?'Wirklich alles löschen? Nochmal tippen':'Spielstand zurücksetzen'}</button></div><p class="note">Run Ride Hatch v1.7 · 22.12.2026 · Grafiken: Kenney (CC0), KI-generiert mit Gemini · Schriften: Baloo 2, Nunito (OFL)${NAT?' · Android':''}</p></section>`;
 }
 
 /* Lade-Bildschirm und Einführung für neue Spieler */
 const BIKE=`<svg viewBox="0 0 24 24" width="130" height="130" fill="none" stroke="#1d2433" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16" r="4" fill="#fff"/><circle cx="18" cy="16" r="4" fill="#fff"/><path d="M6 16l4-8h5l3 8M10 8 8 5H6M12 16l3-8" stroke="#ff7a3c" stroke-width="1.8"/></svg>`;
 const INTRO=[
  {t:'Willkommen bei Run Ride Hatch!',p:'Hier sind deine Kilometer die Währung – beim Laufen, Gehen oder Radeln. Jede Tour macht deine kleinen Monster stärker.',img:()=>['pfuetz','moos','funkel'].map(k=>mon(k,92)).join('')},
- {t:'Los geht die Tour',p:'Wähle im Tab „Tour“ Rad oder Zu Fuß und starte die GPS-Aufzeichnung. Am Ende landen alle Kilometer auf deinem Guthaben – zu Fuß zählt jeder km dreifach.',img:()=>ic('bike','big')},
+ {t:'Los geht die Tour',p:'Wähle im Tab „Tour“ Rad oder Zu Fuß und starte die GPS-Aufzeichnung. Am Ende landen alle Kilometer auf deinem Guthaben – zu Fuß bringt jeder Kilometer mehr.',img:()=>ic('bike','big')},
  {t:'Eier finden & ausbrüten',p:'Auf längeren Touren liegen Eier am Wegrand. Steck Kilometer hinein: Die Schale bekommt Risse, bis dein Pal schlüpft.',img:()=>egg({sp:'pfuetz',prog:3,need:5},112)},
  {t:'Trainieren',p:'Kilometer werden zu Erfahrung, und dein Team lernt bei jeder Tour mit. Jedes Level bringt einen Fähigkeitspunkt. Ab Level 12 entwickeln sich deine Pals in stärkere Formen.',img:()=>mon('deichbaer',130)},
  {t:'Arenen & Wimpel',p:'Im Würfelduell entscheiden Würfel, Typen und Werte. Fordere die Arena-Trainer heraus und hol dir alle 5 Wimpel. Jede Woche wartet eine neue Wochen-Arena.',img:()=>AR.slice(0,3).map(a=>badge(a,1,72)).join('')},
- {t:'Deine Touren',setup:1,p:'Was machst du meistens, und wie weit kommst du dabei am Stück? Danach richten sich die km-Preise für Eier und Training.',img:()=>ic('speed','big')},
+ {t:'Deine Touren',setup:1,p:'Wie weit kommst du am Stück? Stell Rad und zu Fuß getrennt ein. Danach richten sich Eier, Preise und Guthaben.',img:()=>ic('speed','big')},
  {t:'Los geht’s!',p:'Such dir jetzt deinen ersten Begleiter aus. Tipp: Wasser schlägt Stein, Pflanze schlägt Wasser, Blitz schlägt Wasser und Wind.',img:()=>['funkel','pfuetz','moos'].map(k=>egg({sp:k,prog:0,need:1},76)).join('')}
 ];
+/* Eier-Tabelle: Rad und zu Fuß nebeneinander */
+function eiTab(){
+ const c=CFG(),f=F(),u=FF(),z=(n,x)=>`<div class="inf ei"><span>${n}</span><b>${fk(x*f)} km</b><b>${fk(x*u)} km</b></div>`,p=(km,s)=>`${Math.round(eggChance(+km,s)*100)} %`;
+ return `<div class="inf ei"><span></span><b>${ic('bike')}Rad</b><b><img class="emo" src="${SHOE}" alt="">Zu Fuß</b></div>${z('Ei möglich ab',5)}${z('Seltene ab',8)}${z('Legendäre ab',15)}${z('+1 Ei sicher ab',20)}${z('+2 Eier sicher ab',35)}
+ <div class="inf ei"><span>Chance kurze Tour</span><b>${p(c.min,f)}</b><b>${p(c.fmin,u)}</b></div><div class="inf ei"><span>Chance lange Tour</span><b>${p(c.max,f)}</b><b>${p(c.fmax,u)}</b></div>`;
+}
+const CF=['min','max','fmin','fmax'];
 function cfgForm(){
- const c=CFG(),f=MODE()==='fuss'?FUSS:1,mn=ui.cmin??r1(c.min/f),mx=ui.cmax??r1(c.max/f),d=ui.cd??c.diff;
- return `<div class="cfg"><div class="seg" style="margin:0"><button class="${MODE()==='rad'?'on':''}" data-a="mode" data-v="rad">${ic('bike')}Rad</button><button class="${MODE()==='fuss'?'on':''}" data-a="mode" data-v="fuss"><img class="emo" src="${SHOE}" alt="">Zu Fuß</button></div><label>Kürzeste Tour<span><input id="cmin" type="number" inputmode="decimal" min="0.5" step="0.5" value="${mn}"> km</span></label><label>Längste Tour<span><input id="cmax" type="number" inputmode="decimal" min="0.5" step="0.5" value="${mx}"> km</span></label>
+ const c=CFG(),d=ui.cd??c.diff,w=k=>(ui.cf&&ui.cf[k])??r1(c[k]),
+  block=(ico,n,a,b)=>`<fieldset class="cfs"><legend>${ico}${n}</legend><label>Kurze Strecke<span><input id="c_${a}" type="number" inputmode="decimal" min="0.5" step="0.5" value="${w(a)}"> km</span></label><label>Lange Strecke<span><input id="c_${b}" type="number" inputmode="decimal" min="0.5" step="0.5" value="${w(b)}"> km</span></label></fieldset>`;
+ return `<div class="cfg">${block(ic('bike'),'Rad','min','max')}${block(`<img class="emo" src="${SHOE}" alt="">`,'Zu Fuß','fmin','fmax')}
  <div class="mute" style="font-weight:800;margin-top:4px">Schwierigkeit</div><div class="seg">${Object.entries(DIFF).map(([k,o])=>`<button class="${d===k?'on':''}" data-a="diff" data-v="${k}">${o.n}</button>`).join('')}</div><p class="note" style="margin:0">${DIFF[d].t}</p></div>`;
 }
-function keepCfgInputs(){const a=$('cmin'),b=$('cmax');if(a)ui.cmin=a.value;if(b)ui.cmax=b.value}
+function keepCfgInputs(){for(const k of CF){const e=$('c_'+k);if(e)(ui.cf=ui.cf||{})[k]=e.value}}
 function saveCfg(){
- keepCfgInputs();const num=v=>parseFloat(String(v).replace(',','.'));
- const f=MODE()==='fuss'?FUSS:1,mn=num(ui.cmin??r1(CFG().min/f)),mx=num(ui.cmax??r1(CFG().max/f));
- if(!(mn>=.5)||!(mx>=mn)||mx>300){toast('Bitte gültige km eingeben (längste ≥ kürzeste)');return false}
- S.cfg={min:r1(mn*f),max:r1(mx*f),diff:ui.cd??CFG().diff};ui.cmin=ui.cmax=ui.cd=undefined;return true;
+ keepCfgInputs();const c=CFG(),q={};
+ for(const k of CF)q[k]=r1(parseFloat(String((ui.cf&&ui.cf[k])??c[k]).replace(',','.')));
+ for(const[a,b,n]of[['min','max','Rad'],['fmin','fmax','Zu Fuß']])if(!(q[a]>=.5)||!(q[b]>=q[a])||q[b]>300){toast(n+': Bitte gültige km eingeben (lange ≥ kurze Strecke)');return false}
+ S.cfg={...q,diff:ui.cd??c.diff};ui.cf=ui.cd=undefined;return true;
 }
 function vIntro(){
  const i=ui.ix,s=INTRO[i],last=i===INTRO.length-1;
@@ -1211,7 +1225,7 @@ document.addEventListener('click',e=>{
 render();
 {const sp=$('splash');if(sp){setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)},Math.max(300,1400-performance.now()))}}
 /* Update-Prüfung: beim Start und beim Zurückkehren in die App */
-const APP_VER='1.6';
+const APP_VER='1.7';
 const vnum=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
 let lastChk=0;
 async function checkUpdate(){

@@ -16,7 +16,7 @@ Bei Run Ride Hatch sind deine Kilometer die Währung – ob du läufst, joggst, 
 Wähle eins von drei Begleiter-Eiern. Steck deine Kilometer hinein. Mit jedem Stück bekommt die Schale mehr Risse, bis dein Pal schlüpft.
 
 🏃 LAUFEN & 🚲 RADELN PER GPS
-Wähle vor der Tour Rad oder Zu Fuß und starte die Aufzeichnung. Die App zählt auch bei ausgeschaltetem Bildschirm weiter und zeigt km und Zeit in der Benachrichtigung. Zu Fuß zählt jeder Kilometer dreifach – so kommen Läufer genauso schnell voran wie Radfahrer.
+Wähle vor der Tour Rad oder Zu Fuß und starte die Aufzeichnung. Die App zählt auch bei ausgeschaltetem Bildschirm weiter und zeigt km und Zeit in der Benachrichtigung. Zu Fuß bringt jeder Kilometer mehr Guthaben. Wie weit du üblicherweise kommst, stellst du für Rad und zu Fuß getrennt ein.
 
 🔍 EIER FINDEN
 Auf längeren Touren liegen Eier am Wegrand – normale, seltene und legendäre. Mythische Eier findest du nur bei besonderem Wetter oder zu besonderen Tageszeiten: nachts, im Morgengrauen, bei Nebel, Regen, Gewitter, Frost oder Sturm.
