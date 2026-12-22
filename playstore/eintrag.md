@@ -22,18 +22,18 @@ Wähle vor der Tour Rad oder Zu Fuß und starte die Aufzeichnung. Die App zählt
 Auf längeren Touren liegen Eier am Wegrand – normale, seltene und legendäre. Mythische Eier findest du nur bei besonderem Wetter oder zu besonderen Tageszeiten: nachts, im Morgengrauen, bei Nebel, Regen, Gewitter, Frost oder Sturm.
 
 💪 TRAINIEREN & ENTWICKELN
-Kilometer werden zu Erfahrung. Mit jedem Level gibt es Fähigkeitspunkte für stärkere Werte und bessere Würfel. Ab einem bestimmten Level entwickeln sich deine Pals in stärkere Formen.
+Dein Team lernt bei jeder Tour mit, und Kilometer werden im Training zu Erfahrung. Mit jedem Level gibt es Fähigkeitspunkte für stärkere Werte und bessere Würfel. Ab einem bestimmten Level entwickeln sich deine Pals in stärkere Formen.
 
 🎲 WÜRFELDUELL IN FÜNF ARENEN
-Stell ein Team aus bis zu drei Pals zusammen und fordere die Trainer vom Watt bis zum Leuchtturm heraus. Jeder Pal hat eigene Würfel: Würfeln, Würfel behalten, zweimal nachwürfeln. Drei Typ-Symbole ergeben eine starke Kombo. Typ-Vorteile entscheiden: Wasser schlägt Stein, Pflanze schlägt Wasser, Blitz schlägt Wasser und Wind. Für jeden Sieg gibt es einen Wimpel.
+Stell ein Team aus bis zu drei Pals zusammen und fordere die Trainer vom Watt bis zum Leuchtturm heraus. Jeder Pal hat eigene Würfel: Würfeln, Würfel behalten, zweimal nachwürfeln. Drei Typ-Symbole ergeben eine starke Kombo. Typ-Vorteile entscheiden: Wasser schlägt Stein, Pflanze schlägt Wasser, Blitz schlägt Wasser und Wind. Für jeden Sieg gibt es einen Wimpel. Danach warten jede Woche eine neue Wochen-Arena und immer stärkere Revanchen.
 
 📊 STATISTIK & ERFOLGE
-Strecke, Dauer, Pace beim Laufen, Durchschnitts- und Höchstgeschwindigkeit beim Radeln, jede Tour mit Tempo-Verlauf und 19 Erfolge zum Freischalten – vom ersten Spaziergang bis zum Halbmarathon.
+Strecke, Dauer, Pace beim Laufen, Durchschnitts- und Höchstgeschwindigkeit beim Radeln, jede Tour mit Tempo-Verlauf und 23 Erfolge mit Belohnungen – vom ersten Spaziergang bis zum Halbmarathon.
 
 ⚙️ PASST SICH DIR AN
 Gib beim Start an, ob du meistens läufst oder radelst und wie weit du kommst. Danach richten sich die Preise für Eier und Training. Drei Schwierigkeitsstufen.
 
-100 Pals zum Sammeln. Keine Werbung, kein Konto, dein Spielstand bleibt auf deinem Handy.
+100 Pals zum Sammeln. Keine Werbung, kein Konto, dein Spielstand bleibt auf deinem Handy und lässt sich als Text sichern.
 
 ## Kategorie
 Spiele → Rollenspiele

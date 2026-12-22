@@ -12,8 +12,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Bei jedem Update beide Werte erhöhen
-        versionCode = 2
-        versionName = "1.2"
+        versionCode = 3
+        versionName = "1.5"
     }
 
     // Signatur-Schlüssel kommt nur beim automatischen Bau auf GitHub aus den Secrets

@@ -48,6 +48,7 @@ class RideService : Service(), LocationListener {
     private var km = 0.0
     private var vmax = 0.0
     private var t0 = 0L
+    private var mov = 0L          // Zeit in Bewegung (ms), ohne Pausen
     private var wakeLock: PowerManager.WakeLock? = null
     private val handler = Handler(Looper.getMainLooper())
     private val ticker = object : Runnable {
@@ -75,6 +76,7 @@ class RideService : Service(), LocationListener {
         km = p.getString("km", "0")?.toDoubleOrNull() ?: 0.0
         t0 = p.getLong("t0", System.currentTimeMillis())
         vmax = p.getFloat("vmax", 0f).toDouble()
+        mov = p.getLong("mov", 0L)
 
         createChannel()
         ServiceCompat.startForeground(
@@ -115,6 +117,7 @@ class RideService : Service(), LocationListener {
         if (!p.getBoolean("active", false)) return
         val acc = if (l.hasAccuracy()) l.accuracy else 999f
         p.edit().putFloat("acc", acc).putString("err", "").apply()
+        if (p.getBoolean("paused", false)) { last = null; return }
         if (acc > MAX_ACC_M) return
 
         val prev = last
@@ -124,12 +127,14 @@ class RideService : Service(), LocationListener {
             val dtH = (l.time - prev.time) / 3_600_000.0
             if (dtH > 0 && d / dtH < MAX_KMH) {
                 km += d
+                val ms = l.time - prev.time
+                mov += if (d / dtH < 1.5) minOf(ms, 10_000L) else ms     // Stehzeit zählt nicht
                 val v = if (l.hasSpeed()) l.speed * 3.6 else d / dtH
                 if (v < MAX_KMH && v > vmax) vmax = v
             }
         }
         last = l
-        p.edit().putString("km", km.toString()).putFloat("vmax", vmax.toFloat())
+        p.edit().putString("km", km.toString()).putFloat("vmax", vmax.toFloat()).putLong("mov", mov)
             .putFloat("lat", l.latitude.toFloat()).putFloat("lon", l.longitude.toFloat()).apply()
     }
 
@@ -171,10 +176,11 @@ class RideService : Service(), LocationListener {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         val s = ((System.currentTimeMillis() - t0) / 1000).coerceAtLeast(0)
+        val paused = prefs(this).getBoolean("paused", false)
         val time = String.format(Locale.GERMANY, "%d:%02d:%02d", s / 3600, (s / 60) % 60, s % 60)
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_bike)
-            .setContentTitle(String.format(Locale.GERMANY, "Tour läuft · %.2f km", km))
+            .setContentTitle(String.format(Locale.GERMANY, if (paused) "Pause · %.2f km" else "Tour läuft · %.2f km", km))
             .setContentText("Zeit $time · Tippen zum Öffnen")
             .setOngoing(true)
             .setOnlyAlertOnce(true)
