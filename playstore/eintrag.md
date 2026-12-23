@@ -31,7 +31,7 @@ Stell ein Team aus bis zu drei Pals zusammen und fordere die Trainer vom Watt bi
 Strecke, Dauer, Pace beim Laufen, Durchschnitts- und Höchstgeschwindigkeit beim Radeln, jede Tour mit Tempo-Verlauf und 23 Erfolge mit Belohnungen – vom ersten Spaziergang bis zum Halbmarathon.
 
 ⚙️ PASST SICH DIR AN
-Gib beim Start an, ob du meistens läufst oder radelst und wie weit du kommst. Danach richten sich die Preise für Eier und Training. Drei Schwierigkeitsstufen.
+Stell für Rad und zu Fuß getrennt ein, wie weit du üblicherweise kommst. Danach richten sich Eier, Guthaben und Preise. Drei Schwierigkeitsstufen.
 
 100 Pals zum Sammeln. Keine Werbung, kein Konto, dein Spielstand bleibt auf deinem Handy und lässt sich als Text sichern.
 
