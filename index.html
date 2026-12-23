@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Run Ride Hatch v1.7 – 2026-12-22 – Kurze und lange Strecke für Rad und zu Fuß getrennt einstellbar -->
+<!-- Run Ride Hatch v1.8 – 2026-12-23 – Standort für das Wetter gröber gerundet (ca. 5 km) -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -387,6 +387,8 @@ const DIFF={l:{n:'Leicht',lv:.75,ai:.4,q:5,t:'Schwächere Gegner, Wimpel kommen 
 // min/max = Radtour, fmin/fmax = Tour zu Fuß (echte km). Ältere Spielstände: zu Fuß war fest ein Drittel davon.
 const CFG=()=>{const c=S.cfg||{min:8,max:25,diff:'n',fmin:3,fmax:8};return c.fmin>0&&c.fmax>0?c:{...c,fmin:Math.max(.5,r1(c.min/3)),fmax:Math.max(.5,r1(c.max/3))}};
 const F=()=>Math.min(4,Math.max(.25,((+CFG().min)+(+CFG().max))/2/16.5));   // 1 = Radtouren von ca. 8–25 km; Maßstab für alle Preise
+/* Standort fürs Wetter: auf 0,05° runden (mehrere km), damit nur der ungefähre Ort das Handy verlässt */
+const grob=x=>(Math.round(+x*20)/20).toFixed(2);
 const FF=()=>Math.min(4,Math.max(.03,((+CFG().fmin)+(+CFG().fmax))/2/16.5));   // dasselbe für Touren zu Fuß
 const MF=()=>MODE()==='fuss'?FF():F();         // Maßstab der gewählten Art
 /* So viel Guthaben bringt 1 km zu Fuß: Deine übliche Tour zu Fuß ist so viel wert wie deine übliche Radtour */
@@ -780,7 +782,7 @@ const wxFrisch=(ms=WXALT)=>!!(S.wx&&Date.now()-S.wx.at<ms&&S.wx.at<=Date.now());
 async function holWx(p){
  const ab=new AbortController(),to=setTimeout(()=>ab.abort(),12000);
  try{
-  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${(+p.lat).toFixed(2)}&longitude=${(+p.lon).toFixed(2)}&current=weather_code,temperature_2m,wind_speed_10m&hourly=weather_code,temperature_2m,precipitation_probability,wind_speed_10m&forecast_hours=7&timeformat=unixtime&timezone=auto`,{signal:ab.signal});
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${grob(p.lat)}&longitude=${grob(p.lon)}&current=weather_code,temperature_2m,wind_speed_10m&hourly=weather_code,temperature_2m,precipitation_probability,wind_speed_10m&forecast_hours=7&timeformat=unixtime&timezone=auto`,{signal:ab.signal});
   if(!r.ok)throw 0;const j=await r.json(),c=j.current,h=j.hourly,n=x=>Number.isFinite(+x)?+x:0;
   S.wx={at:Date.now(),w:n(c.weather_code),t:n(c.temperature_2m),ws:n(c.wind_speed_10m),h:h.time.slice(0,7).map((x,i)=>({at:n(x)*1000,w:n(h.weather_code[i]),t:n(h.temperature_2m[i]),p:n(h.precipitation_probability[i]),ws:n(h.wind_speed_10m[i])})).filter(x=>x.at>Date.now()-18e5).slice(0,6)};
   if(G)S.rwx=[...new Set([...(S.rwx||[]),...condZeit(),...condWetter(S.wx)])];
@@ -837,7 +839,7 @@ function wxTipp(){
 function wxHtml(){
  const x=S.wx,alt=x&&Date.now()-x.at>108e5;   // älter als 3 Stunden nicht mehr zeigen
  if(NAT&&!ABR('getPos'))return'<p class="note" style="margin:0">Für das Wetter beim Start brauchst du die neue App-Version (1.6).</p>';
- if(!x||alt)return wxBusy?'<p class="note" style="margin:0">Wetter wird geladen …</p>':`<p style="margin:0">${ui.wxe&&ui.wxe!=='pos'?ui.wxe:'Sieh vor dem Losfahren, ob sich die Tour lohnt.'}</p><button class="ghost" data-a="wx">${ui.wxe&&ui.wxe!=='pos'?'Nochmal versuchen':'Wetter anzeigen'}</button><p class="note" style="margin:0">Dafür wird dein ungefährer Ort (auf ca. 1 km gerundet) an Open-Meteo geschickt.</p>`;
+ if(!x||alt)return wxBusy?'<p class="note" style="margin:0">Wetter wird geladen …</p>':`<p style="margin:0">${ui.wxe&&ui.wxe!=='pos'?ui.wxe:'Sieh vor dem Losfahren, ob sich die Tour lohnt.'}</p><button class="ghost" data-a="wx">${ui.wxe&&ui.wxe!=='pos'?'Nochmal versuchen':'Wetter anzeigen'}</button><p class="note" style="margin:0">Dafür wird dein ungefährer Ort (auf ca. 5 km gerundet) an Open-Meteo geschickt.</p>`;
  const c=[...condZeit(),...condWetter(x)].filter(k=>k!=='gewitter'&&k!=='sturm'),neu=c.filter(k=>!owned(MYTH[k].sp));
  return`<div class="wx"><div class="wi">${wxIc(x.w,Date.now())}</div><div><div class="wt">${Math.round(x.t)} °C · ${WXN(x.w)[0]}</div><div class="mute">Wind ${Math.round(x.ws)} km/h · Stand ${uhr(x.at)}${wxBusy?' · lädt …':ui.wxe&&ui.wxe!=='pos'?' · '+ui.wxe:''}</div></div></div>${wxTipp()}
  ${(x.h||[]).length?`<div class="wh">${x.h.map(h=>`<div>${new Date(h.at).getHours()} h<b>${wxIc(h.w,h.at)}</b>${Math.round(h.t)}° <span class="mute">${Math.round(h.p)}%</span></div>`).join('')}</div>`:''}
@@ -1104,14 +1106,14 @@ function vRide(){
 function vStat(){
  return `<section class="sec"><h2>${gi('uhr')}Statistik</h2><div class="card">${statTop()}</div></section>
  <section class="sec"><h2>${gi('pokal')}Erfolge · ${ACH.filter(achOk).length}/${ACH.length}</h2><div class="achs">${ACH.map(a=>{const ok=achOk(a);return `<div class="ach${ok?' ok':''}"><b>${ok?'★':'☆'} ${a.n}</b><span class="mute">${a.d}${ok?'':` · ${rew(a)}`}</span></div>`}).join('')}</div></section>
- <section class="sec"><h2>${gi('wetter')}Mythische Eier</h2><div class="card">${Object.values(MYTH).map(m=>`<div class="inf"><span style="white-space:normal">${m.n}</span><b>${S.seen.includes(m.sp)?SP[m.sp].n:'???'}</b></div>`).join('')}<p class="note">Nur bei GPS-Touren ab ${fk(5*F())} km mit dem Rad oder ${fk(5*FF())} km zu Fuß, Chance je passender Bedingung 25 %. Es zählt das Wetter beim Losfahren, unterwegs (bei offener App) und am Ende. Dafür wird der ungefähre Ort (auf ca. 1 km gerundet) an Open-Meteo geschickt.</p></div></section>
+ <section class="sec"><h2>${gi('wetter')}Mythische Eier</h2><div class="card">${Object.values(MYTH).map(m=>`<div class="inf"><span style="white-space:normal">${m.n}</span><b>${S.seen.includes(m.sp)?SP[m.sp].n:'???'}</b></div>`).join('')}<p class="note">Nur bei GPS-Touren ab ${fk(5*F())} km mit dem Rad oder ${fk(5*FF())} km zu Fuß, Chance je passender Bedingung 25 %. Es zählt das Wetter beim Losfahren, unterwegs (bei offener App) und am Ende. Dafür wird der ungefähre Ort (auf ca. 5 km gerundet) an Open-Meteo geschickt.</p></div></section>
  <section class="sec"><h2>Bisherige Touren</h2>${rideList()}</section>`;
 }
 function vOpt(){
  return `<section class="sec"><h2>${gi('zahnrad')}Optionen</h2>
  <details class="card" data-k="diff"${ui.op&&ui.op.diff?' open':''}><summary><b>Strecken &amp; Schwierigkeit</b> <span class="mute">· Rad ${fk(CFG().min)}–${fk(CFG().max)} km · Fuß ${fk(CFG().fmin)}–${fk(CFG().fmax)} km</span></summary>${cfgForm()}<button data-a="cfgsave">Speichern</button><p class="note">Eine übliche Tour zu Fuß bringt so viel wie eine übliche Radtour: 1 km zu Fuß = ${fk(FUSS())} km Guthaben. Gilt für neue Eier, Training und Arenen. Eier im Nest behalten ihren Preis.</p></details>
  <details class="card" data-k="eier"${ui.op&&ui.op.eier?' open':''}><summary><b>Eier finden</b> <span class="mute">· so funktioniert's</span></summary>${eiTab()}<div class="inf" style="border:0"><span>Nest</span><b>Platz für 6 Eier, weitere kommen in den Rucksack</b></div></details></section>
- <section class="sec"><div class="row"><button class="ghost" data-a="help">${window.ICO?`<img class="ico" src="${IC.help}" alt="">`:''}Anleitung ansehen</button><button class="ghost" data-a="backup">Spielstand sichern</button><button class="ghost" data-a="restore">Sicherung einlesen</button><button class="ghost" data-a="privacy">Datenschutz</button><button class="ghost" data-a="reset">${ui.resetArm?'Wirklich alles löschen? Nochmal tippen':'Spielstand zurücksetzen'}</button></div><p class="note">Run Ride Hatch v1.7 · 22.12.2026 · Grafiken: Kenney (CC0), KI-generiert mit Gemini · Schriften: Baloo 2, Nunito (OFL)${NAT?' · Android':''}</p></section>`;
+ <section class="sec"><div class="row"><button class="ghost" data-a="help">${window.ICO?`<img class="ico" src="${IC.help}" alt="">`:''}Anleitung ansehen</button><button class="ghost" data-a="backup">Spielstand sichern</button><button class="ghost" data-a="restore">Sicherung einlesen</button><button class="ghost" data-a="privacy">Datenschutz</button><button class="ghost" data-a="reset">${ui.resetArm?'Wirklich alles löschen? Nochmal tippen':'Spielstand zurücksetzen'}</button></div><p class="note">Run Ride Hatch v1.8 · 23.12.2026 · Grafiken: Kenney (CC0), KI-generiert mit Gemini · Schriften: Baloo 2, Nunito (OFL) · Wetterdaten: Open-Meteo.com (CC BY 4.0)${NAT?' · Android':''}</p></section>`;
 }
 
 /* Lade-Bildschirm und Einführung für neue Spieler */
@@ -1225,7 +1227,7 @@ document.addEventListener('click',e=>{
 render();
 {const sp=$('splash');if(sp){setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)},Math.max(300,1400-performance.now()))}}
 /* Update-Prüfung: beim Start und beim Zurückkehren in die App */
-const APP_VER='1.7';
+const APP_VER='1.8';
 const vnum=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
 let lastChk=0;
 async function checkUpdate(){

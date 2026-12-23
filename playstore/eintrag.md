@@ -62,7 +62,7 @@ E-Mail: info.deichwerk@gmx.de · Website: https://fidel23castro.github.io/Run-Ri
 
 **Datensicherheit:**
 - Daten erhoben oder geteilt: Ja · bei Übertragung verschlüsselt: Ja · Konto: „Nutzer können in meiner App kein Konto erstellen“ · Anmeldung mit externen Konten: Nein · Löschung anfordern: Nein.
-- Datentyp: nur *Standort → Ungefährer Standort* (beim Öffnen der App, alle 15 Minuten bei geöffneter App und am Ende einer GPS-Tour, auf ca. 1 km gerundet, an Open-Meteo für das Wetter). Erhoben (nicht geteilt), sitzungsspezifisch verarbeitet: Ja, erforderlich, Zweck: Funktionen der App.
+- Datentyp: nur *Standort → Ungefährer Standort* (beim Öffnen der App, alle 15 Minuten bei geöffneter App und am Ende einer GPS-Tour, auf ca. 5 km gerundet, an Open-Meteo für das Wetter). Erhoben und geteilt; sitzungsspezifisch verarbeitet: Nein (Open-Meteo hält Protokolle bis zu 90 Tage); erforderlich; Zweck: Funktionen der App.
 - Genauer Standort: nur auf dem Gerät zur km-Berechnung, verlässt das Gerät nicht.
 
 **Berechtigungen – Vordergrunddienst „location“ (Erklärung):**
